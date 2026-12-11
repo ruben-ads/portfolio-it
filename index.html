@@ -1045,9 +1045,8 @@
       <!-- Quick scroll index -->
       <nav class="section-nav" aria-label="Navegación por secciones del portfolio">
         <a class="nav-anchor" href="#sec-homelab">01 · Home Lab</a>
-        <a class="nav-anchor" href="#sec-trayectoria">02 · Trayectoria</a>
         <a class="nav-anchor" href="#sec-certificaciones">03 · Certificaciones y Docencia</a>
-        <a class="nav-anchor" href="#sec-perfil">04 · Perfil y Contacto</a>
+        <a class="nav-anchor" href="#sec-perfil">03 · Perfil y Contacto</a>
       </nav>
     </header>
 
@@ -1132,84 +1131,11 @@
     </section>
 
     <!-- SECCIÓN 02: MAPA DE COMPETENCIAS TÉCNICAS -->
-    <section id="sec-trayectoria" class="section-block reveal-item">
-      <div class="section-header">
-        <h2 class="section-title">Trayectoria laboral verificada en 12 etapas</h2>
-        <p class="prose">
-          Explora el arco completo desde los inicios en Aragón Computer y la beca I+D en Siemens AG Austria hasta la administración de sistemas con Wazuh, WireGuard y OpenVAS en Artero Sistemas. Haz clic en cualquier barra del gráfico temporal o filtra por especialidad.
-        </p>
-      </div>
 
-      <!-- Visual Chronological Timeline -->
-      <div class="panel timeline-viz-panel">
-        <div class="timeline-viz-header">
-          <div>
-            <span class="data-label">Mapa temporal 1996–2026</span>
-            <h3 class="subhead">Continuidad profesional por área de desempeño</h3>
-            <p class="prose" style="font-size:0.88rem; margin-top:0.35rem;">Escala visual ampliada desde 2010 para dar más detalle a la etapa reciente; los años y periodos siguen su orden cronológico.</p>
-          </div>
-          <div class="legend-row">
-            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span>SysAdmin y Ciberseguridad</span>
-            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span>Soporte, Redes y Campo</span>
-            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-3);"></span>I+D y E-learning</span>
-            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-context);"></span>Etapa Industrial</span>
-          </div>
-        </div>
-
-        <div class="svg-scroll-wrap">
-          <svg id="career-timeline-svg" class="timeline-svg" viewBox="0 0 920 215" role="img" aria-label="Línea temporal interactiva de trayectoria laboral desde 1996 hasta 2026">
-            <!-- Gridlines and year axis -->
-            <g stroke="var(--outline-variant)" stroke-width="1">
-              <line x1="40" y1="20" x2="40" y2="175"/>
-              <line x1="115" y1="20" x2="115" y2="175"/>
-              <line x1="190" y1="20" x2="190" y2="175"/>
-              <line x1="289.4" y1="20" x2="289.4" y2="175"/>
-              <line x1="486.3" y1="20" x2="486.3" y2="175"/>
-              <line x1="683.1" y1="20" x2="683.1" y2="175"/>
-              <line x1="880" y1="20" x2="880" y2="175"/>
-              <line x1="40" y1="175" x2="890" y2="175" stroke="var(--outline)"/>
-            </g>
-            <g fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" text-anchor="middle">
-              <text x="40" y="195">1996</text>
-              <text x="115" y="195">2001</text>
-              <text x="190" y="195">2006</text>
-              <text x="289.4" y="195">2011</text>
-              <text x="486.3" y="195">2016</text>
-              <text x="683.1" y="195">2021</text>
-              <text x="880" y="195">2026</text>
-            </g>
-            <!-- Bars populated dynamically by JS for exact proportional scaling -->
-            <g id="timeline-bars-layer"></g>
-          </svg>
-        </div>
-        <div id="timeline-selected-bar" class="well" aria-live="polite" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: center;"></div>
-      </div>
-
-      <!-- Interactive Filter Controls -->
-      <div class="panel">
-        <div class="filter-toolbar">
-          <div class="filter-buttons" role="group" aria-label="Filtrar experiencias por categoría">
-            <button type="button" class="btn btn-subtle" data-exp-filter="all" aria-pressed="true" onclick="setExpFilter('all')">Todas (12)</button>
-            <button type="button" class="btn btn-subtle" data-exp-filter="sysadmin" aria-pressed="false" onclick="setExpFilter('sysadmin')">SysAdmin y Ciberseguridad</button>
-            <button type="button" class="btn btn-subtle" data-exp-filter="soporte" aria-pressed="false" onclick="setExpFilter('soporte')">Soporte, Redes y Teleco</button>
-            <button type="button" class="btn btn-subtle" data-exp-filter="docencia" aria-pressed="false" onclick="setExpFilter('docencia')">E-learning e I+D</button>
-          </div>
-          <div class="field-group" style="min-width: 240px;">
-            <label for="exp-search" class="data-label">Buscar tecnología o empresa</label>
-            <input id="exp-search" class="field-input" type="search" placeholder="Ej: Wazuh, Proxmox, Moodle, SIA…" oninput="setExpSearch(this.value)">
-          </div>
-        </div>
-      </div>
-
-      <div id="experience-list" class="experience-grid" aria-live="polite">
-        <!-- Populated by JS -->
-      </div>
-    </section>
-
-    <!-- SECCIÓN 04: CERTIFICACIONES, CURSOS Y FORMACIÓN ACADÉMICA -->
+    <!-- SECCIÓN 03: CERTIFICACIONES, CURSOS Y FORMACIÓN ACADÉMICA -->
     <section id="sec-certificaciones" class="section-block reveal-item">
       <div class="section-header">
-        <span class="data-label">03 · Certificaciones, Cursos y Acreditación Docente</span>
+        <span class="data-label">02 · Certificaciones, Cursos y Acreditación Docente</span>
         <h2 class="section-title">Actualización continua: de Cisco CCNA (2005) a Red Hat RHCSA, Azure AZ-104 y Docencia FP (2026)</h2>
         <p class="prose">
           Registro íntegro de titulaciones académicas, certificaciones de fabricante y habilitaciones oficiales que respaldan el perfil técnico y docente.
@@ -1294,7 +1220,7 @@
     <!-- SECCIÓN 05: PERFIL HUMANO, HABILIDADES Y CONTACTO -->
     <section id="sec-perfil" class="section-block reveal-item">
       <div class="section-header">
-        <span class="data-label">04 · Perfil Profesional y Cierre</span>
+        <span class="data-label">03 · Perfil Profesional y Cierre</span>
         <h2 class="section-title">Capacidades transversales, idiomas y disponibilidad inmediata</h2>
       </div>
 
