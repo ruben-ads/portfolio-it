@@ -548,7 +548,16 @@
     .language-card{position:relative;display:grid;align-content:start;gap:.7rem;min-width:0;padding:1.25rem;border:1px solid var(--outline);border-radius:var(--rounded-lg);background:var(--panel-gradient);box-shadow:0 8px 24px #0002;transition:transform .2s ease,border-color .2s ease}
     .language-card:hover{transform:translateY(-4px);border-color:var(--primary)}
     .language-card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-    .language-glyph{display:inline-flex;align-items:center;justify-content:center;min-width:2.6rem;height:2.6rem;padding:0 .35rem;border:1px solid color-mix(in srgb,var(--primary) 38%,var(--outline));border-radius:.7rem;background:color-mix(in srgb,var(--primary) 9%,var(--surface-container));color:var(--primary);font:750 1.35rem/1 var(--font-headline);letter-spacing:-.04em}
+    .language-art{display:flex;align-items:center;gap:.22rem;min-height:3rem;color:var(--primary);font-size:1.85rem;line-height:1}
+    .language-art span{filter:drop-shadow(0 2px 2px color-mix(in srgb,var(--on-surface) 12%,transparent))}
+    .language-landmark{width:2.4rem;height:3rem;color:var(--primary);flex:none}
+    .language-card-top-stack{align-items:flex-start;flex-direction:column;gap:.8rem}
+    .language-pair{display:flex;align-items:center;gap:1.2rem}
+    .language-mini-art{display:flex;align-items:center;gap:.35rem;color:var(--primary)}
+    .language-mini-art span{font-size:2.15rem;line-height:1}
+    .language-mini-art small{font:700 .62rem var(--font-label);letter-spacing:.08em;color:var(--on-surface-variant)}
+    .language-mini-art .basilica{width:2.7rem;height:2.7rem}
+    .language-level{max-width:100%}
     .language-english .language-glyph{font-size:1.05rem;letter-spacing:.02em}
     .language-valencian .language-glyph{font-size:1.15rem;letter-spacing:-.06em}
     .language-level{padding:.35rem .65rem;border:1px solid color-mix(in srgb,var(--primary) 45%,var(--outline));border-radius:999px;background:color-mix(in srgb,var(--primary) 10%,var(--surface-container));font:600 .68rem var(--font-label);color:var(--primary);text-align:center}
@@ -1543,17 +1552,45 @@
       <div class="language-showcase">
         <div class="language-grid">
           <article class="language-card language-spanish">
-            <div class="language-card-top"><span class="language-glyph" aria-hidden="true">Ñ</span><span class="language-level">Nativo</span></div>
+            <div class="language-card-top">
+              <div class="language-art" aria-label="Sol, playa y guitarra" role="img"><span>☀️</span><span>🏖️</span><span>🎸</span></div>
+              <span class="language-level">Nativo</span>
+            </div>
             <h3>Español</h3>
             <p>Nací en España y me encanta la riqueza de este idioma: sus matices, su expresividad y esa capacidad tan especial de encontrar siempre la palabra adecuada. ¡Un idioma amable y lleno de posibilidades!</p>
           </article>
           <article class="language-card language-english">
-            <div class="language-card-top"><span class="language-glyph" aria-hidden="true">EN</span><span class="language-level">Intermedio</span></div>
+            <div class="language-card-top">
+              <div class="language-art" aria-label="Personas conversando y Big Ben" role="img">
+                <span>💬</span><span>🗣️</span>
+                <svg class="language-landmark" viewBox="0 0 52 64" aria-hidden="true" focusable="false">
+                  <path d="M22 3h8v6h5v7h-3v5h5v8h-4v8h5v24H14V37h5v-8h-4v-8h5v-5h-3V9h5z" fill="currentColor" opacity=".18"/>
+                  <path d="M22 3h8v6h5v7h-3v5h5v8h-4v8h5v24H14V37h5v-8h-4v-8h5v-5h-3V9h5zM10 61h32M20 14h12M19 29h14M19 38h14M23 45v16m6-16v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="26" cy="24" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M26 21v3l2 1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="language-level">Intermedio</span>
+            </div>
             <h3>Inglés</h3>
             <p>He viajado por todo el mundo, me he defendido y, sobre todo, me he divertido comunicándome en inglés. En el ámbito laboral tengo un nivel intermedio que me permite comprender, expresarme y hacerme entender en situaciones habituales.</p>
           </article>
           <article class="language-card language-valencian">
-            <div class="language-card-top"><span class="language-glyph" aria-hidden="true">l·l</span><span class="language-level">Comprensión alta · Expresión coloquial</span></div>
+            <div class="language-card-top language-card-top-stack">
+              <div class="language-pair">
+                <div class="language-mini-art" role="img" aria-label="Paella valenciana"><span>🥘</span><small>VALENCIÀ</small></div>
+                <div class="language-mini-art" role="img" aria-label="Sagrada Familia de Barcelona">
+                  <svg class="language-landmark basilica" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                    <path d="M5 59h54M12 59V39l5-8 5 8v20m4 0V27l6-10 6 10v32m4 0V35l5-8 5 8v24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M28 17l4-13 4 13M44 27l4-11 4 11M14 39l3-9 5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M28 59V43q4-8 8 0v16M15 49h5m26 0h5M31 26h3m12 7h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="32" cy="12" r="2" fill="currentColor"/><circle cx="48" cy="11" r="1.8" fill="currentColor"/>
+                  </svg>
+                  <small>CATALÀ</small>
+                </div>
+              </div>
+              <span class="language-level">Comprensión alta · Expresión coloquial</span>
+            </div>
             <h3>Catalán / Valenciano</h3>
             <p>La convivencia en estas tierras y mi cercanía con su gente me han permitido comprender perfectamente ambas variantes y mantener conversaciones con expresiones coloquiales. Me falta ese último empujón para hablarlas con más soltura y frecuencia.</p>
           </article>
