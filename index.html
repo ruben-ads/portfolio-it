@@ -541,19 +541,6 @@
     @keyframes interestReveal{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:420px){.interest-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.interest-tab{min-height:76px}}
 
-    .language-showcase{display:grid;gap:var(--space-md);margin-top:.25rem}
-    .language-heading{display:grid;gap:.25rem}
-    .language-note{font-size:.82rem;color:var(--on-surface-variant)}
-    .language-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
-    .language-card{display:grid;align-content:start;gap:.55rem;padding:.9rem;border:1px solid var(--outline);border-radius:var(--rounded-lg);background:var(--surface-container-low);min-width:0;transition:transform .2s ease,border-color .2s ease}
-    .language-card:hover{transform:translateY(-3px);border-color:var(--primary)}
-    .language-card-top{display:flex;align-items:center;justify-content:space-between;gap:.35rem}
-    .language-emoji{font-size:1.55rem;letter-spacing:-.3rem;padding-right:.3rem}
-    .language-level{font:600 .62rem var(--font-label);color:var(--primary);text-align:right}
-    .language-card h3{margin:0;font:650 1rem var(--font-headline);color:var(--on-surface)}
-    .language-card p{margin:0;font-size:.79rem;line-height:1.55;color:var(--on-surface-variant)}
-    @media(max-width:760px){.language-grid{grid-template-columns:1fr}.language-card{padding:1rem}.language-card p{font-size:.87rem}}
-
     /* Filter Bar for Experience and Certifications */
     .filter-toolbar {
       display: grid;
@@ -1446,30 +1433,9 @@
             <li><strong>Comunicación y orientación al usuario:</strong> trato cercano, documentación técnica clara y buenas prácticas de seguridad.</li>
           </ul>
           <div class="tag-cloud">
+            <span class="chip chip-cyan">Español Nativo</span>
+            <span class="chip chip-neutral">Inglés Nivel Medio</span>
             <span class="chip chip-sage">Trabajo en equipo y autonomía</span>
-          </div>
-          <div class="language-showcase">
-            <div class="language-heading">
-              <span class="data-label">🌍 Idiomas · Comunicación sin fronteras</span>
-              <span class="language-note">Cada idioma, una forma distinta de conectar.</span>
-            </div>
-            <div class="language-grid">
-              <article class="language-card language-spanish">
-                <div class="language-card-top"><span class="language-emoji" aria-hidden="true">🇪🇸</span><span class="language-level">Nativo</span></div>
-                <h3>Español</h3>
-                <p>Nací en España y disfruto de la riqueza de un idioma lleno de matices, expresividad y palabras para casi todo. ¡Y si hay que buscar una buena expresión, siempre aparece!</p>
-              </article>
-              <article class="language-card language-english">
-                <div class="language-card-top"><span class="language-emoji" aria-hidden="true">🌍</span><span class="language-level">Intermedio</span></div>
-                <h3>Inglés</h3>
-                <p>He viajado por medio mundo, me he apañado, he conocido gente y me he divertido usando inglés. En el entorno laboral tengo un nivel medio que me permite comprender, comunicarme y desenvolverme en situaciones habituales.</p>
-              </article>
-              <article class="language-card language-valencian">
-                <div class="language-card-top"><span class="language-emoji" aria-hidden="true">🟡🔴</span><span class="language-level">Comprensión alta · Expresión coloquial</span></div>
-                <h3>Catalán / Valenciano</h3>
-                <p>La convivencia en estas tierras me ha acercado a ambas variantes: las entiendo perfectamente y puedo mantener conversaciones con expresiones coloquiales. Solo me falta un poco de empuje para soltarlas hablando con más frecuencia.</p>
-              </article>
-            </div>
           </div>
         </div>
 
