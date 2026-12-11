@@ -992,6 +992,19 @@
       .career-grid { grid-template-columns: 1fr; }
     }
 
+
+    /* Formación Profesional — bloque académico destacado */
+    .fp-highlight{display:grid;gap:1.15rem;padding:1.5rem;border:1px solid color-mix(in srgb,var(--primary) 55%,var(--outline));border-left:4px solid var(--primary);border-radius:var(--rounded-lg);background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 12%,var(--surface-container)) 0%,var(--surface-container-low) 70%);box-shadow:0 12px 34px #0003}
+    .fp-highlight-heading{display:flex;align-items:center;gap:1.25rem}
+    .fp-sanvalero-logo{width:88px;height:104px;object-fit:contain;flex:0 0 auto;padding:.45rem;background:#fff;border-radius:var(--rounded);box-shadow:0 5px 18px #0003}
+    .fp-highlight-heading .section-title{margin:.2rem 0 .35rem;font-size:clamp(1.5rem,1.2rem + 1vw,2rem)}
+    .fp-qualifications{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    .fp-qualification{display:grid;gap:.35rem;padding:1.15rem 1.25rem;background:var(--surface-container-high);border:1px solid var(--outline);border-radius:var(--rounded);border-top:3px solid var(--tertiary)}
+    .fp-level{font:600 .72rem var(--font-label);letter-spacing:.07em;text-transform:uppercase;color:var(--tertiary)}
+    .fp-qualification h3{margin:0;color:var(--on-surface);font:600 1.2rem/1.25 var(--font-headline)}
+    .fp-qualification p{margin:0;color:var(--on-surface-variant);font-size:.95rem}
+    .fp-period{margin-top:.25rem;color:var(--primary);font:600 .8rem var(--font-label)}
+    @media(max-width:640px){.fp-highlight{padding:1rem}.fp-highlight-heading{align-items:flex-start;gap:.85rem}.fp-sanvalero-logo{width:66px;height:82px}.fp-qualifications{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -1360,19 +1373,31 @@
         </div>
       </div>
 
-      <!-- Formación Académica Reglada -->
-      <div class="profile-split">
-        <div class="panel" style="display: grid; gap: var(--space-xs);">
-          <span class="data-label">1994 – 1997 · Formación Profesional II</span>
-          <h3 class="subhead">Informática de Gestión (FP II)</h3>
-          <p class="prose">Fundación San Valero — Zaragoza.</p>
+      <!-- Formación Profesional Reglada -->
+      <section class="fp-highlight" aria-labelledby="fp-heading">
+        <div class="fp-highlight-heading">
+          <img class="fp-sanvalero-logo" src="https://www.sanvalero.es/themes/custom/csv_static/styling/images/logo-centro-SanValero-vertical.png" alt="Logotipo oficial de Centro San Valero">
+          <div>
+            <span class="data-label">Formación académica reglada · Zaragoza</span>
+            <h2 class="section-title" id="fp-heading">Formación Profesional</h2>
+            <p class="prose">Mi formación técnica y profesional, cursada en Fundación San Valero.</p>
+          </div>
         </div>
-        <div class="panel" style="display: grid; gap: var(--space-xs);">
-          <span class="data-label">1992 – 1994 · Formación Profesional I</span>
-          <h3 class="subhead">Administrativo Comercial (FP I)</h3>
-          <p class="prose">Fundación San Valero — Zaragoza.</p>
+        <div class="fp-qualifications">
+          <article class="fp-qualification">
+            <span class="fp-level">FP II · Segundo Grado</span>
+            <h3>Informática de Gestión</h3>
+            <p>Fundación San Valero</p>
+            <span class="fp-period">1994 – 1997</span>
+          </article>
+          <article class="fp-qualification">
+            <span class="fp-level">FP I · Primer Grado</span>
+            <h3>Administrativo Comercial</h3>
+            <p>Fundación San Valero</p>
+            <span class="fp-period">1992 – 1994</span>
+          </article>
         </div>
-      </div>
+      </section>
     </section>
 
     <!-- SECCIÓN 05: PERFIL HUMANO, HABILIDADES Y CONTACTO -->
