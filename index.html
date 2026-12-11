@@ -492,6 +492,112 @@
       align-items: start;
     }
 
+    /* Home Lab network topology board — visual language inspired by eSH Lab */
+    .network-panel { padding: clamp(12px, 2.4vw, 28px); }
+    .network-board {
+      --net-bg: #09131a;
+      --net-panel: #0e2028;
+      --net-panel-2: #122a33;
+      --net-line: rgba(91, 221, 171, .38);
+      --net-green: #59e6a8;
+      --net-cyan: #62c8ee;
+      --net-amber: #f0bd63;
+      background: radial-gradient(ellipse at 50% 0%, rgba(32, 113, 91, .18), transparent 48%), var(--net-bg);
+      color: #e8f4f1;
+      border: 1px solid rgba(89, 230, 168, .28);
+      border-radius: 18px;
+      padding: clamp(14px, 2.5vw, 28px);
+      overflow: hidden;
+      background-image: linear-gradient(rgba(93, 161, 147, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(93, 161, 147, .055) 1px, transparent 1px), radial-gradient(ellipse at 50% 0%, rgba(32, 113, 91, .18), transparent 48%);
+      background-size: 28px 28px, 28px 28px, auto;
+    }
+    .network-board-head, .network-cluster-heading, .network-private-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .network-board-head { padding-bottom: 18px; border-bottom: 1px solid rgba(130, 194, 179, .18); }
+    .network-eyebrow { color: var(--net-green); font: 700 .68rem var(--font-label); letter-spacing: .14em; }
+    .network-title { color: #f4fbf8; font: 700 clamp(1.15rem, 2.2vw, 1.65rem) var(--font-headline); margin: 5px 0 2px; }
+    .network-subtitle { color: #94aaa7; font-size: .82rem; margin: 0; }
+    .network-status { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(89,230,168,.35); color: #a7f2ce; border-radius: 999px; padding: 7px 11px; font: 700 .65rem var(--font-label); letter-spacing: .08em; white-space: nowrap; }
+    .network-status i, .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--net-green); box-shadow: 0 0 10px rgba(89,230,168,.6); }
+    .network-flow { display: grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1.15fr) 34px minmax(0,1fr) 34px minmax(0,1.45fr); align-items: center; gap: 7px; padding: 22px 0 18px; }
+    .network-flow-node { min-height: 74px; display: flex; align-items: center; gap: 11px; padding: 12px; background: linear-gradient(145deg, rgba(18,42,51,.98), rgba(11,28,36,.98)); border: 1px solid rgba(98,200,238,.32); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); min-width: 0; }
+    .network-flow-node strong, .network-flow-node small { display: block; }
+    .network-flow-node strong { color: #eaf8f3; font: 700 .76rem var(--font-label); letter-spacing: .035em; }
+    .network-flow-node small { color: #9db5b2; font-size: .7rem; margin-top: 5px; line-height: 1.35; }
+    .network-symbol { color: var(--net-green); font-size: 1.8rem; line-height: 1; }
+    .network-router { border-color: rgba(240,189,99,.48); }
+    .network-router .network-symbol { color: var(--net-amber); }
+    .network-proxmox { border-color: rgba(89,230,168,.55); box-shadow: 0 0 22px rgba(89,230,168,.08); }
+    .network-proxmox .network-symbol { color: var(--net-amber); }
+    .network-flow-connector { display: grid; justify-items: center; gap: 4px; color: var(--net-green); }
+    .network-flow-connector span { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--net-green), transparent); position: relative; }
+    .network-flow-connector span:after { content: "›"; position: absolute; right: 0; top: -11px; font-size: 1.1rem; }
+    .network-flow-connector small { color: #829b98; font: .6rem var(--font-label); }
+    .network-ingress { border: 1px solid rgba(240,189,99,.28); background: rgba(80,57,25,.13); border-radius: 12px; padding: 14px; margin: 0 0 24px; }
+    .network-ingress-title { color: var(--net-amber); font: 700 .68rem var(--font-label); letter-spacing: .1em; margin-bottom: 11px; }
+    .network-ingress-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .network-port { display: flex; align-items: center; gap: 10px; border-radius: 9px; background: rgba(9,19,26,.7); border: 1px solid rgba(240,189,99,.2); padding: 10px 12px; min-width: 0; }
+    .network-port-icon { color: var(--net-amber); font-size: 1.2rem; }
+    .network-port strong, .network-port small { display: block; }
+    .network-port strong { color: #f4e4c6; font: 700 .75rem var(--font-label); }
+    .network-port small { color: #a6b5ae; font-size: .69rem; margin-top: 4px; line-height: 1.35; }
+    .network-note { color: #829b98; font-size: .68rem; margin: 10px 0 0; line-height: 1.5; }
+    .network-cluster-heading { margin: 0 0 13px; }
+    .network-cluster-heading h4, .network-private-head h4 { color: #edf8f4; font: 700 1rem var(--font-headline); margin: 4px 0; }
+    .network-cluster-meta { color: #91aaa5; font: .68rem var(--font-label); }
+    .network-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .network-group { background: rgba(12,31,39,.88); border: 1px solid rgba(98,200,238,.23); border-radius: 13px; padding: 13px; min-width: 0; }
+    .network-group-edge { border-top: 2px solid var(--net-green); }
+    .network-group-sec { border-top: 2px solid #e57e87; }
+    .network-group-ops { border-top: 2px solid var(--net-cyan); }
+    .network-group-data { border-top: 2px solid var(--net-amber); }
+    .network-group-head { display: flex; align-items: center; gap: 10px; padding-bottom: 11px; border-bottom: 1px solid rgba(130,194,179,.14); margin-bottom: 9px; }
+    .network-group-head > span { display: grid; place-items: center; width: 27px; height: 27px; flex: 0 0 27px; border-radius: 8px; background: rgba(89,230,168,.12); color: var(--net-green); font: 700 .7rem var(--font-label); }
+    .network-group-head strong, .network-group-head small { display: block; }
+    .network-group-head strong { color: #e7f5f0; font: 700 .8rem var(--font-label); }
+    .network-group-head small { color: #8fa9a4; font-size: .68rem; margin-top: 3px; }
+    .network-nodes { display: grid; gap: 6px; }
+    .network-node { display: flex; width: 100%; align-items: center; gap: 9px; text-align: left; color: inherit; background: rgba(20,46,55,.62); border: 1px solid rgba(130,194,179,.13); border-radius: 9px; padding: 9px; cursor: pointer; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+    .network-node:hover, .network-node.is-selected { border-color: var(--net-green); background: rgba(30,75,64,.45); transform: translateY(-1px); }
+    .network-node:focus-visible { outline: 2px solid var(--net-cyan); outline-offset: 2px; }
+    .network-node-icon { width: 27px; height: 27px; flex: 0 0 27px; display: grid; place-items: center; border-radius: 8px; background: rgba(98,200,238,.12); color: var(--net-cyan); font-size: 1rem; }
+    .network-node strong, .network-node small { display: block; }
+    .network-node strong { color: #e5f2ee; font: 700 .72rem var(--font-label); }
+    .network-node small { color: #91aaa5; font-size: .65rem; margin-top: 3px; line-height: 1.35; }
+    .network-node b { color: #80b7a7; margin-left: auto; font-size: .8rem; }
+    .network-private { margin-top: 16px; border: 1px solid rgba(240,189,99,.4); border-radius: 13px; padding: 14px; background: linear-gradient(135deg, rgba(76,54,23,.18), rgba(13,31,38,.9)); }
+    .network-private-head { justify-content: flex-start; }
+    .network-private-icon { color: var(--net-amber); font-size: 1.5rem; }
+    .network-private-head p { color: #a4b5ac; font-size: .7rem; margin: 3px 0 0; }
+    .network-private-tag { margin-left: auto; color: #f3cf8d; border: 1px solid rgba(240,189,99,.4); border-radius: 999px; padding: 5px 9px; font: 700 .62rem var(--font-label); letter-spacing: .08em; }
+    .network-private-flow { display: grid; grid-template-columns: 1fr 30px 1fr 30px 1fr; gap: 7px; align-items: center; margin-top: 14px; }
+    .network-private-node { border: 1px solid rgba(240,189,99,.2); background: rgba(8,19,25,.62); border-radius: 9px; padding: 10px; }
+    .network-private-node strong, .network-private-node small { display: block; }
+    .network-private-node strong { color: #f4e5c7; font: 700 .72rem var(--font-label); }
+    .network-private-node small { color: #a9b5aa; font-size: .66rem; margin-top: 4px; line-height: 1.35; }
+    .network-private-arrow { color: var(--net-amber); text-align: center; font-size: 1.1rem; }
+    .network-legend { display: flex; flex-wrap: wrap; gap: 15px; padding-top: 15px; margin-top: 16px; border-top: 1px solid rgba(130,194,179,.16); color: #91aaa5; font-size: .66rem; }
+    .network-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-green { background: var(--net-green); }.legend-cyan { background: var(--net-cyan); }.legend-amber { background: var(--net-amber); }
+    .network-board + .inspector-panel { margin-top: 14px; background: var(--surface-container-low); }
+    @media (max-width: 900px) {
+      .network-flow { grid-template-columns: 1fr; gap: 5px; max-width: 540px; margin: 0 auto; }
+      .network-flow-node { min-height: 60px; }
+      .network-flow-connector { min-height: 22px; }
+      .network-flow-connector span { width: 1px; height: 16px; background: linear-gradient(180deg, transparent, var(--net-green), transparent); }
+      .network-flow-connector span:after { content: "⌄"; right: auto; top: 3px; left: -5px; }
+      .network-flow-connector small { display: none; }
+    }
+    @media (max-width: 620px) {
+      .network-board-head, .network-cluster-heading { align-items: flex-start; flex-direction: column; }
+      .network-status { white-space: normal; }
+      .network-groups, .network-ingress-grid { grid-template-columns: 1fr; }
+      .network-private-flow { grid-template-columns: 1fr; }
+      .network-private-arrow { transform: rotate(90deg); }
+      .network-private-tag { margin-left: auto; }
+    }
+
     .topology-controls {
       display: flex;
       flex-wrap: wrap;
@@ -1050,93 +1156,162 @@
       </nav>
     </header>
 
-    <!-- SECCIÓN 01: ARQUITECTURA DE SISTEMAS, CIBERSEGURIDAD Y LABORATORIO PERSONAL -->
+    <!-- SECCIÓN 01: TOPOLOGÍA REAL DEL HOME LAB -->
     <section id="sec-arquitectura" class="section-block reveal-item">
       <div class="section-header">
-        <span class="data-label">01 · Laboratorio personal y ciberseguridad</span>
-        <h2 class="section-title">Homelab: arquitectura, sistemas y ciberseguridad</h2>
+        <span class="data-label">01 · Infraestructura personal y ciberseguridad</span>
+        <h2 class="section-title">Topología de red · Home Lab</h2>
         <p class="prose">
-          Mi homelab es un entorno personal de experimentación donde diseño y valido arquitecturas de red, virtualización, sistemas y ciberseguridad. Selecciona cualquier nodo del diagrama para explorar sus componentes, conexiones y funciones.
+          Vista lógica de la infraestructura: conectividad WAN, acceso remoto seguro, nodo Proxmox, servicios virtualizados y una red privada aislada. Selecciona cualquier servicio para consultar su función y los datos técnicos principales.
         </p>
       </div>
 
-      <div class="panel">
-        <div class="topology-controls">
-          <span class="data-label">DIAGRAMA DE ARQUITECTURA · HOMELAB PERSONAL</span>
-          <span id="topology-mode-caption" class="data-label">Entorno privado de pruebas y aprendizaje</span>
+      <div class="panel network-panel">
+        <div class="network-board">
+          <div class="network-board-head">
+            <div>
+              <span class="network-eyebrow">HOME LAB · NETWORK MAP</span>
+              <h3 class="network-title">Infraestructura y segmentación</h3>
+              <p class="network-subtitle">Arquitectura lógica · Vista documentada</p>
+            </div>
+            <span class="network-status"><i></i> LABORATORIO ACTIVO</span>
+          </div>
+
+          <div class="network-flow" aria-label="Flujo principal de red">
+            <div class="network-flow-node network-internet">
+              <span class="network-symbol">◎</span>
+              <span><strong>INTERNET</strong><small>Conectividad WAN</small></span>
+            </div>
+            <div class="network-flow-connector"><span></span><small>WAN</small></div>
+            <div class="network-flow-node network-router">
+              <span class="network-symbol">⌁</span>
+              <span><strong>ROUTER VODAFONE</strong><small>Sercomm H-500-s · 192.168.0.1</small></span>
+            </div>
+            <div class="network-flow-connector"><span></span><small>LAN</small></div>
+            <div class="network-flow-node network-lan">
+              <span class="network-symbol">⌘</span>
+              <span><strong>192.168.0.0/24</strong><small>Red principal · Gateway 192.168.0.1</small></span>
+            </div>
+            <div class="network-flow-connector"><span></span><small>vmbr0</small></div>
+            <div class="network-flow-node network-proxmox">
+              <span class="network-symbol">⬡</span>
+              <span><strong>PROXMOX VE · LABORATORIO</strong><small>Host 192.168.0.10 · Virtualización LXC / VM</small></span>
+            </div>
+          </div>
+
+          <div class="network-ingress">
+            <div class="network-ingress-title"><span>↘</span> ACCESO DESDE INTERNET · REGLAS DE ENTRADA</div>
+            <div class="network-ingress-grid">
+              <div class="network-port">
+                <span class="network-port-icon">🔒</span>
+                <span><strong>HTTPS · TCP 443</strong><small>Router → Nginx Proxy Manager · 192.168.0.100</small></span>
+              </div>
+              <div class="network-port">
+                <span class="network-port-icon">⌁</span>
+                <span><strong>WireGuard · UDP 51820</strong><small>Router → VPN · 192.168.0.254</small></span>
+              </div>
+            </div>
+            <p class="network-note">La administración del laboratorio se mantiene en LAN/VPN. No se representan puertos de administración expuestos a Internet.</p>
+          </div>
+
+          <div class="network-cluster-heading">
+            <div><span class="network-eyebrow">VIRTUALIZACIÓN</span><h4>Servicios desplegados en Proxmox</h4></div>
+            <span class="network-cluster-meta">LAN · 192.168.0.0/24</span>
+          </div>
+
+          <div class="network-groups">
+            <article class="network-group network-group-edge">
+              <div class="network-group-head"><span>01</span><div><strong>Perímetro y acceso remoto</strong><small>Entrada segura y publicación de servicios</small></div></div>
+              <div class="network-nodes">
+                <button type="button" class="network-node topo-node" id="node-vpn" onclick="selectTopoNode('vpn')">
+                  <span class="network-node-icon">⇄</span><span><strong>Nginx Proxy Manager</strong><small>192.168.0.100 · HTTPS / Proxy inverso</small></span><b>↗</b>
+                </button>
+                <button type="button" class="network-node topo-node" onclick="selectTopoNode('vpn')">
+                  <span class="network-node-icon">⌁</span><span><strong>WireGuard VPN</strong><small>192.168.0.254 · Red VPN 10.50.0.0/24</small></span><b>↗</b>
+                </button>
+                <button type="button" class="network-node topo-node" onclick="selectTopoNode('vpn')">
+                  <span class="network-node-icon">⛨</span><span><strong>Fail2Ban UI</strong><small>192.168.0.135 · Protección y bloqueos</small></span><b>↗</b>
+                </button>
+              </div>
+            </article>
+
+            <article class="network-group network-group-sec">
+              <div class="network-group-head"><span>02</span><div><strong>Seguridad y auditoría</strong><small>Detección, análisis y evaluación</small></div></div>
+              <div class="network-nodes">
+                <button type="button" class="network-node topo-node" id="node-sec" onclick="selectTopoNode('sec')">
+                  <span class="network-node-icon">◈</span><span><strong>Wazuh SIEM</strong><small>192.168.0.21 · Eventos y detección</small></span><b>↗</b>
+                </button>
+                <button type="button" class="network-node topo-node" onclick="selectTopoNode('sec')">
+                  <span class="network-node-icon">⌕</span><span><strong>OpenVAS / Greenbone</strong><small>192.168.0.17 · Auditoría de vulnerabilidades</small></span><b>↗</b>
+                </button>
+                <button type="button" class="network-node topo-node" onclick="selectTopoNode('sec')">
+                  <span class="network-node-icon">⌘</span><span><strong>Kali Linux</strong><small>192.168.0.26 · Laboratorio de auditoría</small></span><b>↗</b>
+                </button>
+              </div>
+            </article>
+
+            <article class="network-group network-group-ops">
+              <div class="network-group-head"><span>03</span><div><strong>Observabilidad y automatización</strong><small>Estado, métricas y flujos operativos</small></div></div>
+              <div class="network-nodes">
+                <button type="button" class="network-node topo-node is-selected" id="node-virt" onclick="selectTopoNode('virt')">
+                  <span class="network-node-icon">▥</span><span><strong>Proxmox VE</strong><small>192.168.0.10 · Host y recursos virtuales</small></span><b>↗</b>
+                </button>
+                <button type="button" class="network-node topo-node" id="node-obs" onclick="selectTopoNode('obs')">
+                  <span class="network-node-icon">▤</span><span><strong>Zabbix + Grafana</strong><small>192.168.0.115 · Monitorización y dashboards</small></span><b>↗</b>
+                </button>
+                <button type="button" class="network-node topo-node" onclick="selectTopoNode('obs')">
+                  <span class="network-node-icon">◷</span><span><strong>Uptime Kuma</strong><small>192.168.0.103 · Disponibilidad de servicios</small></span><b>↗</b>
+                </button>
+                <button type="button" class="network-node topo-node" onclick="selectTopoNode('obs')">
+                  <span class="network-node-icon">⌂</span><span><strong>Homarr</strong><small>192.168.0.104 · Panel centralizado</small></span><b>↗</b>
+                </button>
+                <button type="button" class="network-node topo-node" onclick="selectTopoNode('obs')">
+                  <span class="network-node-icon">⤳</span><span><strong>n8n</strong><small>Automatización y workflows</small></span><b>↗</b>
+                </button>
+              </div>
+            </article>
+
+            <article class="network-group network-group-data">
+              <div class="network-group-head"><span>04</span><div><strong>Datos, notificaciones e IA</strong><small>Servicios auxiliares y laboratorio local</small></div></div>
+              <div class="network-nodes">
+                <button type="button" class="network-node topo-node" id="node-bkp" onclick="selectTopoNode('bkp')">
+                  <span class="network-node-icon">▦</span><span><strong>MariaDB</strong><small>192.168.0.75 · Bases de datos</small></span><b>↗</b>
+                </button>
+                <button type="button" class="network-node topo-node" onclick="selectTopoNode('bkp')">
+                  <span class="network-node-icon">♧</span><span><strong>ntfy</strong><small>192.168.0.112 · Notificaciones push</small></span><b>↗</b>
+                </button>
+                <button type="button" class="network-node topo-node" onclick="selectTopoNode('bkp')">
+                  <span class="network-node-icon">✳</span><span><strong>IA local</strong><small>192.168.0.25 · Ollama / Open WebUI</small></span><b>↗</b>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="network-private">
+            <div class="network-private-head">
+              <span class="network-private-icon">⛨</span>
+              <div><span class="network-eyebrow">RED AISLADA · vmbr1</span><h4>Entorno privado 10.20.0.0/24</h4><p>Bridge virtual sin conexión física · Enrutamiento y reglas de aislamiento en Proxmox</p></div>
+              <span class="network-private-tag">AISLADA</span>
+            </div>
+            <div class="network-private-flow">
+              <div class="network-private-node"><strong>Proxmox vmbr1</strong><small>10.20.0.1 · Gateway privado</small></div>
+              <span class="network-private-arrow">→</span>
+              <div class="network-private-node"><strong>GRUMETE · VM114</strong><small>10.20.0.119 · Linux Mint XFCE</small></div>
+              <span class="network-private-arrow">↔</span>
+              <div class="network-private-node"><strong>Acceso autorizado</strong><small>Workstation 192.168.0.14 / VPN</small></div>
+            </div>
+            <p class="network-note">La LAN ordinaria no inicia conexiones hacia esta subred. El acceso administrativo está limitado a la workstation autorizada y a clientes VPN según las reglas documentadas.</p>
+          </div>
+
+          <div class="network-legend">
+            <span><i class="legend-dot legend-green"></i> Conectividad / acceso</span>
+            <span><i class="legend-dot legend-cyan"></i> Servicios virtualizados</span>
+            <span><i class="legend-dot legend-amber"></i> Seguridad / aislamiento</span>
+          </div>
         </div>
 
-        <div class="topology-layout">
-          <div class="topology-canvas-wrap">
-            <svg id="topology-svg" class="topology-svg" viewBox="0 0 680 410" role="img" aria-label="Esquema interactivo de arquitectura de sistemas, ciberseguridad, virtualización y e-learning">
-              <!-- Connections -->
-              <g id="topo-links" stroke="var(--outline)" stroke-width="1.5" fill="none">
-                <path id="link-vpn-virt" d="M 175 78 L 250 155" stroke-dasharray="4 4"/>
-                <path id="link-vpn-sec" d="M 175 78 L 410 78"/>
-                <path id="link-virt-sec" d="M 330 155 L 410 96"/>
-                <path id="link-virt-obs" d="M 330 225 L 410 265"/>
-                <path id="link-virt-bkp" d="M 240 225 L 175 295"/>
-                <path id="link-sec-obs" d="M 510 112 L 510 245"/>
-                <path id="link-obs-auto" d="M 510 315 L 510 345"/>
-                <path id="link-virt-edu" d="M 250 205 L 175 205"/>
-              </g>
-
-              <!-- Node 1: WireGuard & Perímetro -->
-              <g class="topo-node" id="node-vpn" tabindex="0" role="button" aria-label="WireGuard VPN y Redes Perimetrales" onclick="selectTopoNode('vpn')">
-                <rect class="node-box" x="20" y="25" width="185" height="72" rx="8" fill="var(--surface-container)" stroke="var(--outline)"/>
-                <text x="34" y="47" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">01 · PERÍMETRO Y VPN</text>
-                <text x="34" y="67" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">WireGuard · Firewalls</text>
-                <text x="34" y="84" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">UniFi · Fibra · CCNA</text>
-              </g>
-
-              <!-- Node 2: SIEM Wazuh & OpenVAS -->
-              <g class="topo-node" id="node-sec" tabindex="0" role="button" aria-label="SIEM Wazuh y OpenVAS" onclick="selectTopoNode('sec')">
-                <rect class="node-box" x="410" y="25" width="245" height="84" rx="8" fill="var(--surface-container)" stroke="var(--outline)"/>
-                <text x="424" y="47" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">02 · CIBERSEGURIDAD</text>
-                <text x="424" y="68" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">SIEM Wazuh + OpenVAS</text>
-                <text x="424" y="86" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Auditorías · Vulnerabilidades · Mitigación</text>
-              </g>
-
-              <!-- Node 3: Virtualización y Servidores -->
-              <g class="topo-node is-selected" id="node-virt" tabindex="0" role="button" aria-label="Virtualización y Servidores Windows y Linux" onclick="selectTopoNode('virt')">
-                <rect class="node-box" x="215" y="145" width="215" height="90" rx="8" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
-                <text x="229" y="168" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">03 · CÓMPUTO Y SISTEMAS</text>
-                <text x="229" y="190" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">Proxmox · VMware · Hyper-V</text>
-                <text x="229" y="209" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Windows Server · AD · RHEL (RHCSA)</text>
-                <text x="229" y="224" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">Azure AZ-104 · Microsoft 365</text>
-              </g>
-
-              <!-- Node 4: Soporte & E-learning -->
-              <g class="topo-node" id="node-edu" tabindex="0" role="button" aria-label="Moodle E-learning y Soporte Service Desk" onclick="selectTopoNode('edu')">
-                <rect class="node-box" x="20" y="160" width="165" height="80" rx="8" fill="var(--surface-container)" stroke="var(--outline)"/>
-                <text x="34" y="182" fill="var(--data-3)" font-family="var(--font-label)" font-size="11" font-weight="600">04 · E-LEARNING Y N2</text>
-                <text x="34" y="203" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">Moodle · Service Desk</text>
-                <text x="34" y="221" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">+15.000 alumnos · JIRA</text>
-              </g>
-
-              <!-- Node 5: Veeam Backup & NAS -->
-              <g class="topo-node" id="node-bkp" tabindex="0" role="button" aria-label="Veeam Backup y Almacenamiento NAS" onclick="selectTopoNode('bkp')">
-                <rect class="node-box" x="20" y="290" width="205" height="76" rx="8" fill="var(--surface-container)" stroke="var(--outline)"/>
-                <text x="34" y="312" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">05 · CONTINUIDAD</text>
-                <text x="34" y="333" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">Veeam Backup · NAS</text>
-                <text x="34" y="350" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Respaldo y recuperación ante desastres</text>
-              </g>
-
-              <!-- Node 6: Zabbix & n8n -->
-              <g class="topo-node" id="node-obs" tabindex="0" role="button" aria-label="Zabbix Monitorización y Automatización n8n" onclick="selectTopoNode('obs')">
-                <rect class="node-box" x="410" y="245" width="245" height="125" rx="8" fill="var(--surface-container)" stroke="var(--outline)"/>
-                <text x="424" y="268" fill="var(--primary)" font-family="var(--font-label)" font-size="11" font-weight="600">06 · OBSERVABILIDAD Y FLUJOS</text>
-                <text x="424" y="290" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="600">Zabbix + Automatización n8n</text>
-                <text x="424" y="310" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Monitorización proactiva de servidores</text>
-                <text x="424" y="328" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">Alertas tempranas y flujos automatizados</text>
-                <text x="424" y="352" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">Integrado con alertas SIEM Wazuh</text>
-              </g>
-            </svg>
-          </div>
-
-          <div id="topo-inspector" class="well inspector-panel" aria-live="polite">
-            <!-- Populated by JS -->
-          </div>
+        <div id="topo-inspector" class="well inspector-panel" aria-live="polite">
+          <!-- Detalle dinámico del nodo seleccionado -->
         </div>
       </div>
     </section>
@@ -1547,76 +1722,56 @@
           <div class="hero-actions" style="margin-top: var(--space-sm);">
             <button type="button" class="btn btn-primary" onclick="downloadVCard()">Descargar vCard (.vcf)</button>
             <button type="button" class="btn btn-secondary" onclick="copyText('+34 667 310 910', 'Teléfono copiado: +34 667 310 910', 'footer-copy-status')">Copiar +34 667 310 910</button>
-            <button type="button" class="btn btn-secondary" onclick="copyText('rubenads78@gmail.com', 'Email copiado: rubenads78@gmail.com', 'footer-copy-status')">Copiar rubenads78@gmail.com</button>
-          </div>
-          <div id="footer-copy-status" class="copy-feedback" aria-live="polite"></div>
-        </div>
-
-        <div class="well" style="display: grid; gap: var(--space-xs);">
-          <span class="data-label">Fuentes y trazabilidad</span>
-          <p class="prose" style="font-size: 0.9rem;">
-            Portfolio estructurado íntegramente a partir del currículum oficial <strong>CV_IT_2026_v4.pdf</strong> de Rubén Giménez Andia (1992–2026). Sin métricas simuladas ni datos inventados.
-          </p>
-          <span class="data-label" style="margin-top: var(--space-xs);">LinkedIn: linkedin.com/in/ruben-gimenez-andia/</span>
-        </div>
-      </footer>
-    </section>
-
-  </main>
-
-  <script>
-
-    const SPECIALTIES = {
-      soporte:{title:'Soporte Técnico Especializado',badge:'Diagnóstico & Resolución',desc:'Atención telemática e in situ orientada al usuario final y continuidad operativa: Windows, Active Directory, Citrix, Microsoft 365, gestión de tickets en Service Desk, Jira y Zendesk, además de telefonía IP y campo.',tags:['Active Directory','Microsoft 365','Citrix','Service Desk / Jira / Zendesk','Telefonía IP 3CX']},
-      sistemas:{title:'Administración de Sistemas e Infraestructura',badge:'Servidores & Virtualización',desc:'Despliegue, mantenimiento y optimización de servidores remotos Windows Server y Linux (RHEL), plataformas de virtualización Hyper-V, VMware y Proxmox, almacenamiento NAS, copias Veeam Backup y automatización con n8n.',tags:['Windows Server','Linux / RHEL','Proxmox · VMware · Hyper-V','NAS & Veeam Backup','n8n']},
-      ciber:{title:'Ciberseguridad Defensiva y Auditoría',badge:'SIEM & Mitigación',desc:'Implementación de túneles seguros WireGuard, políticas de firewall y segmentación de red, monitorización proactiva con Zabbix, análisis de incidencias en SIEM Wazuh y auditorías de vulnerabilidades con OpenVAS.',tags:['SIEM Wazuh','OpenVAS','VPN WireGuard','Zabbix & Alertas','Hardening & Firewalls']}
-    };
-    function selectSpecialty(key){
-      const data=SPECIALTIES[key]; if(!data)return;
-      [['soporte','specialty-support'],['sistemas','specialty-systems'],['ciber','specialty-cyber']].forEach(([k,id])=>{const b=document.getElementById(id);if(b){const active=k===key;b.classList.toggle('is-active',active);b.setAttribute('aria-selected',active?'true':'false');}});
-      document.getElementById('specialty-title').textContent=data.title;
-      document.getElementById('specialty-badge').textContent=data.badge;
-      document.getElementById('specialty-description').textContent=data.desc;
-      document.getElementById('specialty-tags').innerHTML=data.tags.map(t=>'<span>'+t+'</span>').join('');
-    }
-
-    // =========================================================================
-    // DATOS ESTRUCTURADOS (Trazabilidad directa desde CV_IT_2026_v4.pdf)
-    // =========================================================================
-
-    var TOPOLOGY_NODES = {
+            <button type="button" class="btn btn-secondary" onclick="copyText('rubenavar TOPOLOGY_NODES = {
       vpn: {
-        badge: `01 · PERÍMETRO Y CONECTIVIDAD`,
-        title: `WireGuard VPN, Firewalls y Redes`,
-        prodDesc: `Implantación de túneles VPN seguros con WireGuard para administración remota cifrada, acompañada de configuración de routers, switches, firewalls, políticas de seguridad, radioenlaces, AP UniFi y fusión de fibra óptica.`,
-        labDesc: `En el laboratorio personal valido configuraciones de túneles WireGuard site-to-site y roadwarrior, segmentación VLAN y reglas de firewall antes de aplicarlas en entornos productivos.`,
-        stack: [`WireGuard VPN`, `Firewalls y políticas`, `Routers y Switches (CCNA)`, `Ubiquiti UniFi`, `Radioenlaces`, `Fusión de fibra`],
-        links: [
-          `Artero Sistemas (Jun 2026) — Implantación de VPN con WireGuard`,
-          `Etelecom (2024) — Routers, radioenlaces, AP UniFi y fibra óptica`,
-          `SIA (2017–2020) — Routers, switches, firewalls y políticas de seguridad`,
-          `Cisco CCNA (2005) & Soporte y Seguridad Red (2022)`
-        ]
+        badge: `01 · PERÍMETRO Y ACCESO REMOTO`,
+        title: `Router, Nginx Proxy Manager y WireGuard`,
+        prodDesc: `La conectividad exterior termina en el router Vodafone Sercomm H-500-s (192.168.0.1). El acceso HTTPS se reenvía por TCP 443 a Nginx Proxy Manager (192.168.0.100), mientras que WireGuard recibe UDP 51820 en 192.168.0.254. La administración se mantiene en LAN o VPN.`,
+        labDesc: `El perímetro del Home Lab utiliza el router Vodafone Sercomm H-500-s como gateway. Nginx Proxy Manager publica servicios web mediante HTTPS y WireGuard proporciona acceso remoto cifrado a la red 192.168.0.0/24. Fail2Ban añade protección frente a intentos de acceso no deseados.`,
+        stack: [`Vodafone H-500-s · 192.168.0.1`, `Nginx Proxy Manager · 192.168.0.100`, `HTTPS TCP 443`, `WireGuard · 192.168.0.254`, `VPN 10.50.0.0/24`, `Fail2Ban UI · 192.168.0.135`],
+        links: [`Acceso HTTPS entrante mediante proxy inverso`, `WireGuard: UDP 51820 hacia 192.168.0.254`, `Administración restringida a LAN / VPN`]
       },
       sec: {
-        badge: `02 · CIBERSEGURIDAD OPERATIVA`,
-        title: `SIEM Wazuh y Auditorías OpenVAS`,
-        prodDesc: `Despliegue y operación de SIEM Wazuh para detección de incidencias e informes de vulnerabilidades, combinado con OpenVAS para ejecutar auditorías periódicas y coordinar la mitigación técnica en servidores.`,
-        labDesc: `Escaneo continuo de máquinas virtuales en el homelab con OpenVAS y correlación de reglas/alertas en SIEM Wazuh para entrenar respuesta a incidentes y hardening en Linux y Windows.`,
-        stack: [`SIEM Wazuh`, `OpenVAS`, `Mitigación de vulnerabilidades`, `Informes ejecutivos`, `Hardening Linux/Windows`],
-        links: [
-          `Artero Sistemas (Jun 2026) — SIEM Wazuh e informes + OpenVAS`,
-          `Curso Gestión de la Seguridad Informática en la Empresa (2026)`,
-          `Defensa de la Red Ciberseguridad — Cisco Academy (2022)`,
-          `Ciberseguridad para Industria 4.0 — Mainjobs & Cisco (2024)`
-        ]
+        badge: `02 · SEGURIDAD Y AUDITORÍA`,
+        title: `Wazuh, OpenVAS y Kali Linux`,
+        prodDesc: `Capa de seguridad compuesta por Wazuh SIEM para análisis de eventos, OpenVAS / Greenbone para auditoría de vulnerabilidades y Kali Linux como estación de pruebas de seguridad.`,
+        labDesc: `Wazuh (192.168.0.21) centraliza eventos y detección; OpenVAS / Greenbone (192.168.0.17) realiza auditorías de vulnerabilidades; Kali Linux (192.168.0.26) se utiliza como entorno de análisis y pruebas. Fail2Ban complementa la protección de los servicios.`,
+        stack: [`Wazuh SIEM · 192.168.0.21`, `OpenVAS / Greenbone · 192.168.0.17`, `Kali Linux · 192.168.0.26`, `Fail2Ban`, `Hardening Linux / Windows`],
+        links: [`Wazuh — análisis de eventos y alertas`, `OpenVAS — escaneo de vulnerabilidades`, `Kali Linux — auditoría técnica`]
       },
       virt: {
-        badge: `03 · CÓMPUTO, SISTEMAS Y CLOUD`,
-        title: `Virtualización Multi-Hipervisor y Servidores`,
-        prodDesc: `Administración de servidores remotos Windows Server y Linux, gestión de Active Directory y Microsoft 365, sobre plataformas de virtualización Proxmox VE, VMware e Hyper-V.`,
-        labDesc: `El laboratorio personal corre sobre hipervisores para desplegar clústeres de prueba con Red Hat / Linux, Windows Server, Active Directory y laboratorios de preparación RHCSA y Azure AZ-104.`,
-        stack: [`Proxmox VE`, `VMware`, `Hyper-V`, `Windows Server`, `Linux / RHEL`, `Active Directory`, `Microsoft 365`, `Azure`],
+        badge: `03 · NÚCLEO DE VIRTUALIZACIÓN`,
+        title: `Proxmox VE · laboratorio`,
+        prodDesc: `Servidor físico que aloja el hipervisor Proxmox VE y proporciona la plataforma de ejecución para contenedores LXC y máquinas virtuales del laboratorio.`,
+        labDesc: `El nodo Proxmox laboratorio (192.168.0.10) conecta la LAN principal mediante vmbr0 y aloja los servicios LXC y VM. También proporciona vmbr1 (10.20.0.1/24), un bridge privado sin puerto físico para el entorno aislado GRUMETE.`,
+        stack: [`Proxmox VE · 192.168.0.10`, `vmbr0 · 192.168.0.0/24`, `Contenedores LXC`, `Máquinas virtuales`, `vmbr1 · 10.20.0.0/24`],
+        links: [`Host Proxmox: laboratorio · 192.168.0.10`, `Red principal: vmbr0`, `Red privada aislada: vmbr1`, `Virtualización de servicios de infraestructura y seguridad`]
+      },
+      edu: {
+        badge: `05 · CLIENTES Y RED PRIVADA`,
+        title: `Workstation y entorno aislado GRUMETE`,
+        prodDesc: `La workstation autorizada administra el entorno privado a través de rutas y reglas específicas. La red de laboratorio aislada no se publica directamente en Internet.`,
+        labDesc: `La workstation Windows / Kali (192.168.0.14) tiene acceso administrativo autorizado a la subred privada 10.20.0.0/24. GRUMETE (VM114, Linux Mint XFCE) obtiene la IP 10.20.0.119 por DHCP en vmbr1. Los clientes WireGuard pueden alcanzar la red privada mediante rutas específicas.`,
+        stack: [`Workstation · 192.168.0.14`, `GRUMETE VM114 · 10.20.0.119`, `vmbr1 · 10.20.0.0/24`, `VPN · 10.50.0.0/24`, `Aislamiento mediante firewall / NAT`],
+        links: [`Acceso administrativo desde workstation autorizada`, `Acceso remoto mediante WireGuard`, `Sin publicación directa de GRUMETE en Internet`]
+      },
+      bkp: {
+        badge: `04 · DATOS Y SERVICIOS AUXILIARES`,
+        title: `MariaDB, ntfy e IA local`,
+        prodDesc: `Servicios auxiliares para almacenamiento de datos, notificaciones y experimentación con inteligencia artificial local dentro del entorno virtualizado.`,
+        labDesc: `MariaDB (192.168.0.75) ofrece servicios de base de datos; ntfy (192.168.0.112) centraliza notificaciones push; el servidor de IA local (192.168.0.25) aloja el entorno de experimentación con Ollama y Open WebUI.`,
+        stack: [`MariaDB · 192.168.0.75`, `ntfy · 192.168.0.112`, `IA local · 192.168.0.25`, `Ollama`, `Open WebUI`],
+        links: [`MariaDB — bases de datos y servicios auxiliares`, `ntfy — notificaciones push del laboratorio`, `IA local — entorno de experimentación`]
+      },
+      obs: {
+        badge: `06 · OBSERVABILIDAD Y AUTOMATIZACIÓN`,
+        title: `Zabbix, Grafana, Uptime Kuma, Homarr y n8n`,
+        prodDesc: `Capa de observabilidad y automatización que reúne monitorización de infraestructura, disponibilidad de servicios, panel centralizado y flujos de trabajo.`,
+        labDesc: `Zabbix y Grafana (192.168.0.115) supervisan la infraestructura Proxmox; Uptime Kuma (192.168.0.103) comprueba disponibilidad; Homarr (192.168.0.104) reúne accesos en un panel; n8n aporta automatización de workflows.`,
+        stack: [`Zabbix + Grafana · 192.168.0.115`, `Uptime Kuma · 192.168.0.103`, `Homarr · 192.168.0.104`, `n8n · automatización`, `Alertas y notificaciones`],
+        links: [`Zabbix — monitorización de Proxmox por API`, `Grafana — paneles de métricas`, `Uptime Kuma — disponibilidad de servicios`, `Homarr — dashboard centralizado`, `n8n — automatización`]
+      }
+    };re`],
         links: [
           `Artero Sistemas (Jun 2026) — Servidores remotos Windows Server y Linux`,
           `Soluciones Profesionales Informáticas (2025) — Hyper-V, VMware, Proxmox`,
