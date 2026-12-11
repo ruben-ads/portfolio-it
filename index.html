@@ -928,6 +928,70 @@
     .hero-link-arrow{margin-left:auto;color:var(--on-surface-variant);font-size:1.1rem}
     .hero-link-whatsapp{border-color:var(--sage-border)}.hero-link-whatsapp .hero-link-icon{color:var(--tertiary)}
 
+  
+    /* Experiencia profesional: tarjetas editoriales y lectura rápida */
+    .career-evolution {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .career-stage {
+      padding: var(--space-md) var(--space-lg);
+      border: var(--hairline);
+      border-top: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      background: var(--panel-gradient);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .career-stage-years, .career-date {
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      font-weight: 600;
+    }
+    .career-stage strong { font-family: var(--font-headline); font-size: 1.05rem; }
+    .career-stage p { color: var(--on-surface-variant); font-size: .88rem; margin: 0; }
+    .career-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .career-card {
+      min-width: 0;
+      padding: var(--space-lg);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: linear-gradient(160deg, var(--surface-container) 0%, var(--surface-container-low) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .career-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .career-card.career-current { border-color: color-mix(in srgb, var(--tertiary) 65%, var(--outline)); }
+    .career-card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; }
+    .career-type {
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: .66rem;
+      letter-spacing: .045em;
+      text-align: right;
+    }
+    .career-card h3 { margin: .25rem 0 0; font-family: var(--font-headline); font-size: 1.22rem; line-height: 1.25; }
+    .career-company { margin: -.25rem 0 .25rem; color: var(--primary); font-size: .9rem; font-weight: 600; }
+    .career-card ul { margin: 0; padding-left: 1.15rem; display: grid; gap: .38rem; color: var(--on-surface-variant); font-size: .88rem; line-height: 1.55; }
+    .career-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: var(--space-sm); }
+    .career-tags span { padding: .2rem .48rem; border: var(--hairline); border-radius: 4px; background: var(--background); color: var(--on-surface-variant); font-family: var(--font-label); font-size: .67rem; }
+    .career-complementary { background: var(--surface-container-low); }
+    .career-footnote { margin: 0; color: var(--on-surface-variant); font-size: .78rem; }
+    @media (max-width: 760px) {
+      .career-evolution { grid-template-columns: 1fr; }
+      .career-grid { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -1045,8 +1109,9 @@
       <!-- Quick scroll index -->
       <nav class="section-nav" aria-label="Navegación por secciones del portfolio">
         <a class="nav-anchor" href="#sec-homelab">01 · Home Lab</a>
+        <a class="nav-anchor" href="#sec-experiencia">02 · Experiencia profesional</a>
         <a class="nav-anchor" href="#sec-certificaciones">03 · Certificaciones y Docencia</a>
-        <a class="nav-anchor" href="#sec-perfil">03 · Perfil y Contacto</a>
+        <a class="nav-anchor" href="#sec-perfil">04 · Perfil y Contacto</a>
       </nav>
     </header>
 
@@ -1130,12 +1195,127 @@
       </div>
     </section>
 
+
+    <!-- SECCIÓN 02: EXPERIENCIA PROFESIONAL -->
+    <section id="sec-experiencia" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="data-label">02 · EXPERIENCIA PROFESIONAL · 1996—2026</span>
+        <h2 class="section-title">Treinta años resolviendo retos tecnológicos</h2>
+        <p class="prose">Una trayectoria que evoluciona desde el hardware y el soporte técnico hasta la administración de sistemas, la infraestructura, la ciberseguridad y la formación digital.</p>
+      </div>
+
+      <div class="career-evolution">
+        <article class="career-stage">
+          <span class="career-stage-years">1996—2008</span>
+          <strong>Los fundamentos</strong>
+          <p>Hardware, reparación, redes, soporte e investigación.</p>
+        </article>
+        <article class="career-stage">
+          <span class="career-stage-years">2009—2024</span>
+          <strong>Sistemas y operaciones</strong>
+          <p>Infraestructura, administración, soporte a usuarios y servicios en campo.</p>
+        </article>
+        <article class="career-stage">
+          <span class="career-stage-years">2025—2026</span>
+          <strong>Especialización y evolución</strong>
+          <p>Virtualización, seguridad, automatización y dinamización e-learning.</p>
+        </article>
+      </div>
+
+      <div class="career-grid">
+        <article class="career-card career-current">
+          <div class="career-card-top"><span class="career-date">JUNIO 2026</span><span class="career-type">SISTEMAS · SEGURIDAD</span></div>
+          <h3>Administrador de Sistemas</h3><p class="career-company">Artero Sistemas</p>
+          <ul><li>Administración de servidores remotos Windows Server y Linux.</li><li>Implantación de VPN con WireGuard y monitorización con Zabbix.</li><li>SIEM con Wazuh, análisis de incidencias e informes de vulnerabilidades.</li><li>Auditorías y mitigación con OpenVAS; despliegue de n8n.</li></ul>
+          <div class="career-tags"><span>Windows / Linux</span><span>WireGuard</span><span>Zabbix</span><span>Wazuh</span><span>OpenVAS</span><span>n8n</span></div>
+        </article>
+
+        <article class="career-card">
+          <div class="career-card-top"><span class="career-date">MARZO—JUNIO 2026</span><span class="career-type">E-LEARNING</span></div>
+          <h3>Gestor e-learning · Teletrabajo</h3><p class="career-company">Mainjobs</p>
+          <ul><li>Dinamización telemática de más de 15.000 alumnos en alfabetización digital.</li><li>Administración de Moodle y resolución de incidencias.</li><li>Apoyo al marketing educativo y seguimiento de la participación y los resultados.</li></ul>
+          <div class="career-tags"><span>Moodle</span><span>Soporte remoto</span><span>Formación digital</span></div>
+        </article>
+
+        <article class="career-card">
+          <div class="career-card-top"><span class="career-date">2025</span><span class="career-type">ADMINISTRACIÓN DE SISTEMAS</span></div>
+          <h3>Administrador de Sistemas</h3><p class="career-company">Soluciones Profesionales Informáticas</p>
+          <ul><li>Gestión y resolución de incidencias mediante Jira.</li><li>Soporte Microsoft 365 y Windows Server.</li><li>Administración de NAS y copias de seguridad con Veeam.</li><li>Virtualización con Hyper-V, VMware y Proxmox.</li></ul>
+          <div class="career-tags"><span>Jira</span><span>Microsoft 365</span><span>Veeam</span><span>Hyper-V</span><span>VMware</span><span>Proxmox</span></div>
+        </article>
+
+        <article class="career-card">
+          <div class="career-card-top"><span class="career-date">2024</span><span class="career-type">TELECOMUNICACIONES</span></div>
+          <h3>Técnico de Informática</h3><p class="career-company">Etelecom · Lleida</p>
+          <ul><li>Instalación, configuración y mantenimiento de CCTV.</li><li>Routers, radioenlaces, puntos de acceso UniFi y fusión de fibra.</li><li>Soporte telemático con Zendesk y telefonía IP 3CX.</li><li>Documentación de procesos y resolución de averías.</li></ul>
+          <div class="career-tags"><span>CCTV</span><span>UniFi</span><span>Fibra</span><span>Zendesk</span><span>3CX</span></div>
+        </article>
+
+        <article class="career-card">
+          <div class="career-card-top"><span class="career-date">2022—2024</span><span class="career-type">SOPORTE IT · N1/N2</span></div>
+          <h3>Técnico Informático</h3><p class="career-company">RSC · Zaragoza</p>
+          <ul><li>Soporte presencial y telemático de nivel 1 y 2 a usuarios.</li><li>Windows 10, Active Directory, Office 365, Citrix, SAP y Salesforce.</li><li>Escritorio remoto, cámaras IP, telefonía Android y vigilancia de bases de datos.</li><li>Gestión y seguimiento de tickets en Service Desk.</li></ul>
+          <div class="career-tags"><span>Active Directory</span><span>Office 365</span><span>Citrix</span><span>SAP</span><span>Service Desk</span></div>
+        </article>
+
+        <article class="career-card career-complementary">
+          <div class="career-card-top"><span class="career-date">2021—2022</span><span class="career-type">EXPERIENCIA COMPLEMENTARIA</span></div>
+          <h3>Peón especialista</h3><p class="career-company">Grup Tarrago</p>
+          <ul><li>Construcción de estructuras de hormigón proyectado y elaboración de ferrallas.</li><li>Preparación de materiales, manejo de herramientas y electricidad básica.</li></ul>
+          <div class="career-tags"><span>Trabajo técnico</span><span>Prevención</span><span>Trabajo en equipo</span></div>
+        </article>
+
+        <article class="career-card">
+          <div class="career-card-top"><span class="career-date">2017—2020</span><span class="career-type">SISTEMAS · CAMPO</span></div>
+          <h3>Técnico Informático</h3><p class="career-company">Sistemas Informáticos Aragoneses (SIA)</p>
+          <ul><li>Gestión de sistemas operativos Microsoft y Linux.</li><li>Puesta en marcha de automatismos en gasolineras y asistencia técnica de campo.</li><li>Soporte telefónico, remoto y presencial; configuración de routers, switches, firewalls y AP.</li><li>Aplicación de políticas de seguridad y atención al cliente.</li></ul>
+          <div class="career-tags"><span>Windows</span><span>Linux</span><span>Redes</span><span>Firewalls</span><span>Automatización</span></div>
+        </article>
+
+        <article class="career-card">
+          <div class="career-card-top"><span class="career-date">2009—2016</span><span class="career-type">HARDWARE · REDES · FORMACIÓN</span></div>
+          <h3>Técnico Informático</h3><p class="career-company">Beta Mayorista · Zaragoza</p>
+          <ul><li>Responsable del montaje y acabado de ordenadores y racks.</li><li>Configuración de redes y asistencia técnica a clientes.</li><li>Formación y tutorización de alumnado de Grado Medio.</li></ul>
+          <div class="career-tags"><span>Montaje de equipos</span><span>Racks</span><span>Redes</span><span>Tutorización</span></div>
+        </article>
+
+        <article class="career-card">
+          <div class="career-card-top"><span class="career-date">1999—2008</span><span class="career-type">SOPORTE · INFRAESTRUCTURA</span></div>
+          <h3>Técnico Informático</h3><p class="career-company">Cache Informático · Zaragoza</p>
+          <ul><li>Diagnóstico, revisión y reparación de equipos informáticos.</li><li>Gestión de redes, seguridad e infraestructuras técnicas.</li><li>Soporte técnico y asesoramiento a usuarios.</li></ul>
+          <div class="career-tags"><span>Hardware</span><span>Redes</span><span>Seguridad</span><span>Atención al usuario</span></div>
+        </article>
+
+        <article class="career-card">
+          <div class="career-card-top"><span class="career-date">1998—1999</span><span class="career-type">I+D · REDES</span></div>
+          <h3>Investigación y desarrollo</h3><p class="career-company">Fundación San Valero · Zaragoza</p>
+          <ul><li>Depuración de procesos de conexión a Internet.</li><li>Control y autenticación de accesos de usuarios al ISP.</li><li>Monitorización del tráfico de red.</li></ul>
+          <div class="career-tags"><span>I+D</span><span>Autenticación</span><span>Monitorización</span></div>
+        </article>
+
+        <article class="career-card">
+          <div class="career-card-top"><span class="career-date">1998</span><span class="career-type">I+D · AUSTRIA</span></div>
+          <h3>Beca Leonardo da Vinci</h3><p class="career-company">Siemens AG · Austria</p>
+          <ul><li>Desarrollo y pruebas en entornos virtualizados de una aplicación de comunicación.</li><li>Conexión externa a la intranet y trabajo con identificación, autenticación y permisos.</li></ul>
+          <div class="career-tags"><span>Virtualización</span><span>I+D</span><span>Control de acceso</span></div>
+        </article>
+
+        <article class="career-card">
+          <div class="career-card-top"><span class="career-date">1996—1997</span><span class="career-type">HARDWARE · REPARACIÓN</span></div>
+          <h3>Técnico Informático</h3><p class="career-company">Aragon Computer SL · Zaragoza</p>
+          <ul><li>Montaje, configuración y maquetado de equipos informáticos.</li><li>Reparación de ordenadores e impresoras.</li></ul>
+          <div class="career-tags"><span>Hardware</span><span>Configuración</span><span>Reparación</span></div>
+        </article>
+      </div>
+      <p class="career-footnote">Experiencia presentada en orden cronológico inverso. Se mantienen las denominaciones y periodos indicados en el CV.</p>
+    </section>
+
     <!-- SECCIÓN 02: MAPA DE COMPETENCIAS TÉCNICAS -->
 
     <!-- SECCIÓN 03: CERTIFICACIONES, CURSOS Y FORMACIÓN ACADÉMICA -->
     <section id="sec-certificaciones" class="section-block reveal-item">
       <div class="section-header">
-        <span class="data-label">02 · Certificaciones, Cursos y Acreditación Docente</span>
+        <span class="data-label">03 · Certificaciones, Cursos y Acreditación Docente</span>
         <h2 class="section-title">Actualización continua: de Cisco CCNA (2005) a Red Hat RHCSA, Azure AZ-104 y Docencia FP (2026)</h2>
         <p class="prose">
           Registro íntegro de titulaciones académicas, certificaciones de fabricante y habilitaciones oficiales que respaldan el perfil técnico y docente.
@@ -1220,7 +1400,7 @@
     <!-- SECCIÓN 05: PERFIL HUMANO, HABILIDADES Y CONTACTO -->
     <section id="sec-perfil" class="section-block reveal-item">
       <div class="section-header">
-        <span class="data-label">03 · Perfil Profesional y Cierre</span>
+        <span class="data-label">04 · Perfil Profesional y Cierre</span>
         <h2 class="section-title">Capacidades transversales, idiomas y disponibilidad inmediata</h2>
       </div>
 
