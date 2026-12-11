@@ -794,6 +794,61 @@
       .lab-host-head { align-items:flex-start; }
     }
 
+    /* Home Lab — infographic-style topology */
+    .lab-infographic{--neon:#42f58b;--neon2:#24d9a0;--ink:#03140d;--panel:#062319;--panel2:#092d20;position:relative;overflow:hidden;padding:clamp(14px,2.4vw,28px);border:1px solid rgba(66,245,139,.55);border-radius:20px;background:radial-gradient(ellipse at 50% 12%,rgba(0,170,91,.2),transparent 42%),linear-gradient(145deg,#03170e,#041e13 55%,#03150e);color:#eafff0;box-shadow:inset 0 0 55px rgba(26,230,117,.08),0 18px 50px #0005}
+    .lab-infographic:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(67,245,139,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(67,245,139,.035) 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(#000,transparent 90%)}
+    .lab-infographic>*{position:relative}
+    .lab-infographic-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem}
+    .lab-brand{display:flex;align-items:center;gap:.9rem}
+    .lab-brand-mark{display:grid;place-items:center;width:58px;height:58px;border:2px solid var(--neon);border-radius:15px;color:var(--neon);font-size:2rem;box-shadow:0 0 22px #42f58b55}
+    .lab-brand h3{margin:0;color:#f2fff5;font:800 clamp(1.45rem,3vw,2.2rem)/1 var(--font-headline);letter-spacing:.04em}
+    .lab-brand p{margin:.25rem 0 0;color:#a6d9b8;font-size:.82rem}
+    .lab-motto{border:1px solid rgba(66,245,139,.65);border-radius:999px;padding:.55rem .9rem;color:#a9ffc4;font:600 .72rem var(--font-label);letter-spacing:.04em}
+    .lab-flow{display:grid;justify-items:center;gap:.35rem;margin:0 auto 1rem;max-width:760px}
+    .lab-internet{display:flex;align-items:center;gap:.65rem;padding:.45rem 1.4rem;border:1px solid var(--neon);border-radius:999px;background:#06281a;color:#eafff0;font-weight:800;box-shadow:0 0 18px #42f58b35}
+    .lab-internet b{font-size:1.5rem;color:var(--neon)}
+    .lab-down{height:27px;width:2px;background:linear-gradient(var(--neon),#159b65);position:relative}
+    .lab-down:after{content:"";position:absolute;bottom:-1px;left:-5px;border:6px solid transparent;border-top-color:var(--neon);transform:translateY(7px)}
+    .lab-router{min-width:min(100%,290px);text-align:center;padding:.7rem 1.2rem;border:1px solid rgba(66,245,139,.75);border-radius:12px;background:linear-gradient(135deg,#0b3826,#061d14);box-shadow:0 0 22px #20c66b22}
+    .lab-router strong{display:block;color:#f2fff5;font:700 .88rem var(--font-label)}
+    .lab-router small{display:block;color:#a7d8b7;font-size:.75rem}
+    .lab-access{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,3vw,2rem);max-width:760px;margin:0 auto}
+    .lab-access-card{position:relative;text-align:center;padding:.65rem .8rem;border:1px solid rgba(66,245,139,.65);border-radius:12px;background:linear-gradient(145deg,#0a3222,#061b13)}
+    .lab-access-card:before{content:"";position:absolute;left:50%;top:-.9rem;height:.85rem;border-left:1px solid var(--neon)}
+    .lab-access-card b{display:block;color:#8effb1;font:700 .75rem var(--font-label)}
+    .lab-access-card span{display:block;margin-top:.18rem;color:#d9f9e3;font-size:.77rem}
+    .lab-lan-ribbon{display:flex;align-items:center;justify-content:center;gap:.6rem;margin:1.1rem auto .7rem;width:max-content;max-width:100%;padding:.4rem 1rem;border:1px solid var(--neon);border-radius:8px;background:#07301e;color:#b9ffd0;font:700 .76rem var(--font-label);letter-spacing:.06em;box-shadow:0 0 16px #42f58b24}
+    .lab-host-frame{border:2px solid rgba(66,245,139,.8);border-radius:17px;padding:clamp(10px,1.8vw,18px);background:rgba(1,20,12,.84);box-shadow:inset 0 0 28px #20c66b12}
+    .lab-host-title{display:flex;align-items:center;gap:.8rem;padding:.1rem .25rem .8rem;margin-bottom:.8rem;border-bottom:1px solid rgba(66,245,139,.32)}
+    .lab-proxmox-mark{font-size:2rem;color:#ff9a42;text-shadow:0 0 14px #ff8c3344}
+    .lab-host-title strong{display:block;color:#f2fff5;font:800 clamp(1.1rem,2.4vw,1.7rem) var(--font-headline);letter-spacing:.03em}
+    .lab-host-title small{display:block;color:#b4d9c0;font-size:.78rem}
+    .lab-host-layout{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(205px,.9fr);gap:.8rem}
+    .lab-vm-zone,.lab-lxc-zone{border:1px solid rgba(66,245,139,.55);border-radius:13px;padding:.7rem;background:linear-gradient(145deg,rgba(8,48,30,.82),rgba(4,27,17,.92))}
+    .lab-zone-title{display:flex;align-items:center;gap:.5rem;margin:0 0 .65rem;color:#baffcf;font:700 .76rem var(--font-label);letter-spacing:.04em}
+    .lab-zone-title i{font-style:normal;font-size:1.1rem;color:var(--neon)}
+    .lab-lxc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+    .lab-node{min-width:0;min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.55rem .35rem;border:1px solid rgba(91,221,139,.45);border-radius:10px;background:linear-gradient(160deg,rgba(7,46,28,.98),rgba(2,20,12,.98));transition:transform .18s,border-color .18s,box-shadow .18s}
+    .lab-node:hover{transform:translateY(-3px);border-color:var(--neon);box-shadow:0 0 17px #42f58b26}
+    .lab-node .lab-ct{color:#d7f8e1;font:700 .67rem var(--font-label);margin-bottom:.28rem}
+    .lab-node .lab-icon{font-size:1.7rem;line-height:1.25;margin:.1rem 0 .3rem;filter:drop-shadow(0 0 8px #42f58b22)}
+    .lab-node strong{color:#f0fff4;font-size:.76rem;line-height:1.25}
+    .lab-node small{color:#a9d8b7;font:600 .65rem var(--font-label);margin-top:.25rem;overflow-wrap:anywhere}
+    .lab-vm-stack{display:grid;gap:.55rem}
+    .lab-vm-stack .lab-node{min-height:112px;padding:.55rem}
+    .lab-vm-stack .lab-icon{font-size:1.9rem}
+    .lab-purpose-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1rem 0 .7rem}
+    .lab-purpose{display:flex;align-items:center;gap:.55rem;padding:.65rem .7rem;border:1px solid rgba(66,245,139,.48);border-radius:10px;background:rgba(5,37,22,.86);color:#c9f3d4;font-size:.7rem;line-height:1.35}
+    .lab-purpose b{font-size:1.2rem;color:var(--neon);flex:none}
+    .lab-legend{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;padding:.65rem .4rem;border:1px solid rgba(66,245,139,.38);border-radius:10px;background:rgba(3,27,16,.8)}
+    .lab-legend span{flex:1;min-width:68px;text-align:center;color:#bde9ca;font-size:.68rem}
+    .lab-legend b{display:block;color:#eafff0;font-size:.9rem}
+    .lab-slogan{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.9rem auto 0;color:#a8f3bd;font:italic 600 .85rem var(--font-label);letter-spacing:.16em;text-align:center}
+    .lab-slogan:before,.lab-slogan:after{content:"";height:2px;flex:1;max-width:150px;background:linear-gradient(90deg,transparent,var(--neon))}
+    .lab-slogan:after{transform:rotate(180deg)}
+    @media(max-width:760px){.lab-host-layout{grid-template-columns:1fr}.lab-vm-stack{grid-template-columns:repeat(3,minmax(0,1fr))}.lab-vm-stack .lab-node{min-height:130px}.lab-purpose-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.lab-infographic-head{align-items:flex-start}.lab-motto{width:100%;text-align:center}.lab-lxc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-node{min-height:130px}.lab-vm-stack{grid-template-columns:1fr}.lab-vm-stack .lab-node{min-height:100px}.lab-purpose-row{grid-template-columns:1fr}.lab-access{gap:.5rem}.lab-access-card span{font-size:.68rem}.lab-legend span{min-width:55px;font-size:.62rem}.lab-slogan{letter-spacing:.07em}}
+
     /* Responsive breakpoints */
     @media (max-width: 960px) {
       .hero-top,
@@ -1032,109 +1087,74 @@
     <section id="sec-homelab" class="section-block reveal-item">
       <div class="section-header">
         <span class="data-label">01 · Infraestructura personal · Proxmox VE</span>
-        <h2 class="section-title">Home Lab · Arquitectura e infraestructura</h2>
-        <p class="prose">
-          Entorno propio de virtualización y ciberseguridad para desplegar servicios, automatizar tareas, monitorizar sistemas y validar configuraciones en condiciones reales. El esquema diferencia la LAN principal de una red privada aislada para máquinas de laboratorio.
-        </p>
+        <h2 class="section-title">Home Lab · Arquitectura de red</h2>
+        <p class="prose">Un vistazo a la infraestructura: entrada desde Internet, router, red local, host Proxmox y servicios desplegados.</p>
       </div>
 
-      <div class="panel lab-board">
-        <div class="lab-board-head">
-          <div>
-            <span class="lab-eyebrow">HOME LAB · NETWORK & COMPUTE MAP</span>
-            <h3 class="lab-board-title">Infraestructura lógica</h3>
-            <p class="lab-board-subtitle">Conectividad, virtualización, servicios y acceso remoto</p>
+      <div class="lab-infographic" aria-label="Infografía de arquitectura del Home Lab">
+        <div class="lab-infographic-head">
+          <div class="lab-brand">
+            <div class="lab-brand-mark" aria-hidden="true">⌂</div>
+            <div><h3>HOME-LAB</h3><p>Infraestructura · Automatización · Ciberseguridad</p></div>
           </div>
-          <span class="lab-live"><i></i> ENTORNO DOCUMENTADO</span>
+          <div class="lab-motto">✦ Aprender · Experimentar · Construir</div>
         </div>
 
-        <div class="lab-uplink" aria-label="Internet conectado al router principal">
-          <div class="lab-device"><strong>INTERNET</strong><small>Conectividad exterior</small></div>
-          <div class="lab-uplink-arrow" aria-hidden="true">→</div>
-          <div class="lab-device"><strong>ROUTER VODAFONE</strong><small>Sercomm H-500-s · 192.168.0.1</small></div>
+        <div class="lab-flow">
+          <div class="lab-internet"><b>◎</b> INTERNET</div>
+          <div class="lab-down" aria-hidden="true"></div>
+          <div class="lab-router"><strong>ROUTER / GATEWAY</strong><small>192.168.0.1</small></div>
         </div>
 
-        <div class="lab-edge-row" aria-label="Servicios de acceso publicados">
-          <div class="lab-edge"><strong>HTTPS · TCP 443</strong><span>Nginx Proxy Manager · 192.168.0.100</span></div>
-          <div class="lab-edge"><strong>VPN · UDP 51820</strong><span>WireGuard · 192.168.0.254</span></div>
+        <div class="lab-access" aria-label="Accesos desde Internet">
+          <div class="lab-access-card"><b>HTTPS · TCP 443</b><span>🟩 Nginx Proxy Manager · CT 104</span></div>
+          <div class="lab-access-card"><b>UDP · 51820</b><span>🔐 WireGuard VPN · CT 106</span></div>
         </div>
 
-        <div class="lab-lan-label">LAN PRINCIPAL · 192.168.0.0/24 · vmbr0</div>
+        <div class="lab-lan-ribbon">⌁ &nbsp; LAN · 192.168.0.0/24</div>
 
-        <div class="lab-proxmox">
-          <div class="lab-host-head">
-            <div>
-              <div class="lab-host-name">PROXMOX VE · laboratorio</div>
-              <div class="lab-host-meta">Nodo de virtualización · 192.168.0.10 · Bridge vmbr0</div>
+        <div class="lab-host-frame">
+          <div class="lab-host-title">
+            <div class="lab-proxmox-mark" aria-hidden="true">✕</div>
+            <div><strong>PROXMOX VE</strong><small>Host de virtualización · 192.168.0.10</small></div>
+          </div>
+          <div class="lab-host-layout">
+            <div class="lab-lxc-zone">
+              <h4 class="lab-zone-title"><i>⬡</i> CONTENEDORES LXC</h4>
+              <div class="lab-lxc-grid">
+                <div class="lab-node"><span class="lab-ct">CT 101</span><span class="lab-icon">📊</span><strong>Zabbix + Grafana</strong><small>192.168.0.115</small></div>
+                <div class="lab-node"><span class="lab-ct">CT 103</span><span class="lab-icon">🪶</span><strong>Apache</strong><small>192.168.0.112</small></div>
+                <div class="lab-node"><span class="lab-ct">CT 104</span><span class="lab-icon">🟩</span><strong>Nginx Proxy Manager</strong><small>192.168.0.100</small></div>
+                <div class="lab-node"><span class="lab-ct">CT 105</span><span class="lab-icon">🛡️</span><strong>Fail2Ban UI</strong><small>192.168.0.135</small></div>
+                <div class="lab-node"><span class="lab-ct">CT 106</span><span class="lab-icon">🔐</span><strong>WireGuard VPN</strong><small>192.168.0.254</small></div>
+                <div class="lab-node"><span class="lab-ct">CT 107</span><span class="lab-icon">🟢</span><strong>Uptime Kuma</strong><small>192.168.0.103</small></div>
+                <div class="lab-node"><span class="lab-ct">CT 108</span><span class="lab-icon">🏠</span><strong>Homarr</strong><small>192.168.0.104</small></div>
+                <div class="lab-node"><span class="lab-ct">CT 109</span><span class="lab-icon">🔗</span><strong>n8n</strong><small>192.168.0.109</small></div>
+              </div>
             </div>
-            <span class="lab-host-chip">LXC + MÁQUINAS VIRTUALES</span>
-          </div>
 
-          <div class="lab-groups">
-            <section class="lab-group" aria-label="Perímetro y acceso remoto">
-              <h3>01 · Perímetro y acceso remoto</h3>
-              <div class="lab-services">
-                <div class="lab-service"><strong>Nginx Proxy Manager</strong><small>192.168.0.100 · Proxy inverso y certificados HTTPS</small></div>
-                <div class="lab-service"><strong>WireGuard VPN</strong><small>192.168.0.254 · Red VPN 10.50.0.0/24</small></div>
-                <div class="lab-service"><strong>Fail2Ban</strong><small>192.168.0.135 · Protección y control de accesos</small></div>
+            <div class="lab-vm-zone">
+              <h4 class="lab-zone-title"><i>▣</i> MÁQUINAS VIRTUALES (VM)</h4>
+              <div class="lab-vm-stack">
+                <div class="lab-node"><span class="lab-icon">🟢</span><strong>OpenVAS</strong><small>192.168.0.17</small></div>
+                <div class="lab-node"><span class="lab-icon">🦊</span><strong>Wazuh</strong><small>192.168.0.21</small></div>
+                <div class="lab-node"><span class="lab-icon">🐉</span><strong>Kali Linux</strong><small>192.168.0.26</small></div>
               </div>
-            </section>
-
-            <section class="lab-group" aria-label="Ciberseguridad y auditoría">
-              <h3>02 · Seguridad y auditoría</h3>
-              <div class="lab-services">
-                <div class="lab-service"><strong>Wazuh SIEM</strong><small>192.168.0.21 · Eventos, agentes y detección</small></div>
-                <div class="lab-service"><strong>OpenVAS / Greenbone</strong><small>VM · 192.168.0.17 · Auditoría de vulnerabilidades</small></div>
-                <div class="lab-service"><strong>Kali Linux</strong><small>VM · 192.168.0.26 · Análisis y pruebas de seguridad</small></div>
-              </div>
-            </section>
-
-            <section class="lab-group" aria-label="Monitorización y operación">
-              <h3>03 · Monitorización y operación</h3>
-              <div class="lab-services">
-                <div class="lab-service"><strong>Zabbix + Grafana</strong><small>192.168.0.115 · Métricas, paneles y alertas</small></div>
-                <div class="lab-service"><strong>Uptime Kuma</strong><small>192.168.0.103 · Disponibilidad de servicios</small></div>
-                <div class="lab-service"><strong>Homarr</strong><small>192.168.0.104 · Panel de acceso centralizado</small></div>
-                <div class="lab-service"><strong>n8n</strong><small>Automatización de tareas y workflows</small><em>IP 192.168.0.109 documentada como prevista</em></div>
-              </div>
-            </section>
-
-            <section class="lab-group" aria-label="Datos, notificaciones y laboratorio">
-              <h3>04 · Datos, notificaciones y pruebas</h3>
-              <div class="lab-services">
-                <div class="lab-service"><strong>MariaDB</strong><small>192.168.0.75 · Bases de datos y prácticas SQL</small></div>
-                <div class="lab-service"><strong>ntfy</strong><small>192.168.0.112 · Notificaciones push y alertas</small></div>
-                <div class="lab-service"><strong>IA local</strong><small>Ollama + Open WebUI · Modelos e interfaz local</small></div>
-                <div class="lab-service"><strong>Tester</strong><small>Ubuntu LXC · k6, Locust, iperf3 y pruebas de carga</small></div>
-              </div>
-            </section>
-          </div>
-        </div>
-
-        <div class="lab-private">
-          <div class="lab-private-head">
-            <div>
-              <h3>RED PRIVADA AISLADA · vmbr1</h3>
-              <p>Segmento independiente de la LAN doméstica, con salida a Internet controlada y acceso administrativo restringido.</p>
             </div>
-            <span class="lab-host-chip">10.20.0.0/24</span>
-          </div>
-          <div class="lab-private-grid">
-            <div class="lab-private-node"><strong>Bridge privado Proxmox</strong><small>vmbr1 · 10.20.0.1/24 · sin puerto físico</small></div>
-            <div class="lab-private-node"><strong>GRUMETE · VM114</strong><small>Linux Mint XFCE · 10.20.0.119 por DHCP</small></div>
-            <div class="lab-private-node"><strong>Acceso autorizado</strong><small>Workstation 192.168.0.14 y clientes WireGuard 10.50.0.0/24</small></div>
           </div>
         </div>
 
-        <div class="lab-notes">
-          <span class="lab-note">LAN doméstica: 192.168.0.0/24</span>
-          <span class="lab-note">VPN: 10.50.0.0/24</span>
-          <span class="lab-note">Red privada: 10.20.0.0/24</span>
-          <span class="lab-note">Administración por LAN / VPN</span>
+        <div class="lab-purpose-row">
+          <div class="lab-purpose"><b>▥</b><span><strong>Zabbix</strong><br>Monitorización y gráficas</span></div>
+          <div class="lab-purpose"><b>▤</b><span><strong>Wazuh</strong><br>SIEM y detección de amenazas</span></div>
+          <div class="lab-purpose"><b>⬡</b><span><strong>Fail2Ban</strong><br>Protección de accesos</span></div>
+          <div class="lab-purpose"><b>⌁</b><span><strong>WireGuard</strong><br>Acceso remoto seguro</span></div>
         </div>
-        <p class="lab-footnote">
-          La red vmbr1 bloquea el acceso iniciado desde la LAN ordinaria y limita el tráfico de GRUMETE hacia otras redes privadas. La workstation autorizada y los clientes VPN disponen de rutas de administración. No se publica GRUMETE directamente en Internet. n8n figura con una IP prevista; la dirección de IA local se omite porque la documentación consultada contiene referencias distintas.
-        </p>
+
+        <div class="lab-legend" aria-label="Tecnologías principales">
+          <span><b>✕</b>Proxmox VE</span><span><b>📊</b>Zabbix</span><span><b>◉</b>Grafana</span><span><b>🪶</b>Apache</span><span><b>🟩</b>Nginx</span><span><b>🔐</b>WireGuard</span><span><b>🛡️</b>Fail2Ban</span><span><b>🟢</b>Uptime Kuma</span><span><b>🏠</b>Homarr</span><span><b>🔗</b>n8n</span><span><b>🟢</b>OpenVAS</span><span><b>🦊</b>Wazuh</span><span><b>🐉</b>Kali</span>
+        </div>
+        <div class="lab-slogan">Aprender · Experimentar · Construir</div>
       </div>
     </section>
 
