@@ -528,6 +528,19 @@
       color: var(--on-surface);
     }
 
+    .interest-explorer{display:grid;gap:var(--space-md)}
+    .interest-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+    .interest-tab{display:grid;justify-items:center;gap:.45rem;min-height:88px;padding:.8rem .45rem;border:1px solid var(--outline);border-radius:var(--rounded-lg);background:var(--background);color:var(--on-surface-variant);font:600 .78rem var(--font-label);cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease}
+    .interest-tab:hover{transform:translateY(-3px);border-color:var(--primary)}
+    .interest-tab.is-active{background:color-mix(in srgb,var(--primary) 14%,var(--surface-container));border:1px solid var(--primary);color:var(--on-surface);box-shadow:0 6px 18px #0002}
+    .interest-icon{font-size:1.55rem;line-height:1.2}
+    .interest-details{min-height:112px;padding:1rem 1.1rem;border:1px solid var(--outline);border-left:3px solid var(--primary);border-radius:var(--rounded);background:var(--surface-container-low);display:grid;align-content:center;gap:.7rem;animation:interestReveal .25s ease}
+    .interest-kicker{font:600 .68rem var(--font-label);letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
+    .interest-activities{display:flex;flex-wrap:wrap;gap:.6rem}
+    .interest-activities span{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .8rem;border-radius:999px;background:var(--surface-container-high);border:1px solid var(--outline);font-size:.9rem;font-weight:550;color:var(--on-surface)}
+    @keyframes interestReveal{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:420px){.interest-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.interest-tab{min-height:76px}}
+
     /* Filter Bar for Experience and Certifications */
     .filter-toolbar {
       display: grid;
@@ -1431,11 +1444,25 @@
           <p class="prose">
             Disciplina y enfoque mental sostenidos fuera de la pantalla mediante actividad física y hábitos de concentración:
           </p>
-          <div class="skill-pill-list">
-            <span class="skill-pill">Actividades al aire libre</span>
-            <span class="skill-pill">Yoga / Meditación</span>
-            <span class="skill-pill">Lectura</span>
-            <span class="skill-pill">Deporte</span>
+          <div class="interest-explorer">
+            <div class="interest-tabs" role="tablist" aria-label="Intereses personales">
+              <button type="button" class="interest-tab is-active" id="interest-outdoor" role="tab" aria-selected="true" aria-controls="interest-details" onclick="selectInterest('outdoor')">
+                <span class="interest-icon" aria-hidden="true">🏞️</span><span>Outdoor</span>
+              </button>
+              <button type="button" class="interest-tab" id="interest-indoor" role="tab" aria-selected="false" aria-controls="interest-details" onclick="selectInterest('indoor')">
+                <span class="interest-icon" aria-hidden="true">🏋️</span><span>Indoor</span>
+              </button>
+              <button type="button" class="interest-tab" id="interest-mind" role="tab" aria-selected="false" aria-controls="interest-details" onclick="selectInterest('mind')">
+                <span class="interest-icon" aria-hidden="true">🧠</span><span>Mind</span>
+              </button>
+              <button type="button" class="interest-tab" id="interest-fun" role="tab" aria-selected="false" aria-controls="interest-details" onclick="selectInterest('fun')">
+                <span class="interest-icon" aria-hidden="true">🎶</span><span>Diversión</span>
+              </button>
+            </div>
+            <div class="interest-details" id="interest-details" role="tabpanel" aria-labelledby="interest-outdoor" aria-live="polite">
+              <span class="interest-kicker">Aire libre · Movimiento</span>
+              <div class="interest-activities"><span>🧗 Escalada</span><span>🏄 Paddle surf</span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1481,6 +1508,23 @@
       document.getElementById('specialty-badge').textContent=data.badge;
       document.getElementById('specialty-description').textContent=data.desc;
       document.getElementById('specialty-tags').innerHTML=data.tags.map(t=>'<span>'+t+'</span>').join('');
+    }
+
+    const PERSONAL_INTERESTS = {
+      outdoor:{label:'Outdoor',kicker:'Aire libre · Movimiento',activities:['🧗 Escalada','🏄 Paddle surf']},
+      indoor:{label:'Indoor',kicker:'Actividad · Tiempo para mí',activities:['🏋️ Gimnasio','📖 Lectura']},
+      mind:{label:'Mind',kicker:'Concentración · Bienestar mental',activities:['🧘 Meditación','📖 Lectura']},
+      fun:{label:'Diversión',kicker:'Ritmo · Desconexión',activities:['💃 Bailar','🧘 Yoga']}
+    };
+    function selectInterest(key){
+      const data=PERSONAL_INTERESTS[key]; if(!data)return;
+      Object.keys(PERSONAL_INTERESTS).forEach(k=>{
+        const tab=document.getElementById('interest-'+k);
+        if(tab){const active=k===key;tab.classList.toggle('is-active',active);tab.setAttribute('aria-selected',active?'true':'false');}
+      });
+      const panel=document.getElementById('interest-details');
+      panel.setAttribute('aria-labelledby','interest-'+key);
+      panel.innerHTML='<span class="interest-kicker">'+data.kicker+'</span><div class="interest-activities">'+data.activities.map(item=>'<span>'+item+'</span>').join('')+'</div>';
     }
 
     // =========================================================================
