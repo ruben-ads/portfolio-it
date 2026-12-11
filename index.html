@@ -548,7 +548,9 @@
     .language-card{position:relative;display:grid;align-content:start;gap:.7rem;min-width:0;padding:1.25rem;border:1px solid var(--outline);border-radius:var(--rounded-lg);background:var(--panel-gradient);box-shadow:0 8px 24px #0002;transition:transform .2s ease,border-color .2s ease}
     .language-card:hover{transform:translateY(-4px);border-color:var(--primary)}
     .language-card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-    .language-emoji{font-size:2rem;line-height:1.2}
+    .language-glyph{display:inline-flex;align-items:center;justify-content:center;min-width:2.6rem;height:2.6rem;padding:0 .35rem;border:1px solid color-mix(in srgb,var(--primary) 38%,var(--outline));border-radius:.7rem;background:color-mix(in srgb,var(--primary) 9%,var(--surface-container));color:var(--primary);font:750 1.35rem/1 var(--font-headline);letter-spacing:-.04em}
+    .language-english .language-glyph{font-size:1.05rem;letter-spacing:.02em}
+    .language-valencian .language-glyph{font-size:1.15rem;letter-spacing:-.06em}
     .language-level{padding:.35rem .65rem;border:1px solid color-mix(in srgb,var(--primary) 45%,var(--outline));border-radius:999px;background:color-mix(in srgb,var(--primary) 10%,var(--surface-container));font:600 .68rem var(--font-label);color:var(--primary);text-align:center}
     .language-card h3{margin:0;color:var(--on-surface);font:650 1.25rem var(--font-headline)}
     .language-card p{margin:0;color:var(--on-surface-variant);font-size:.9rem;line-height:1.65}
@@ -1541,17 +1543,17 @@
       <div class="language-showcase">
         <div class="language-grid">
           <article class="language-card language-spanish">
-            <div class="language-card-top"><span class="language-emoji" aria-hidden="true">🇪🇸</span><span class="language-level">Nativo</span></div>
+            <div class="language-card-top"><span class="language-glyph" aria-hidden="true">Ñ</span><span class="language-level">Nativo</span></div>
             <h3>Español</h3>
             <p>Nací en España y me encanta la riqueza de este idioma: sus matices, su expresividad y esa capacidad tan especial de encontrar siempre la palabra adecuada. ¡Un idioma amable y lleno de posibilidades!</p>
           </article>
           <article class="language-card language-english">
-            <div class="language-card-top"><span class="language-emoji" aria-hidden="true">🌍</span><span class="language-level">Intermedio</span></div>
+            <div class="language-card-top"><span class="language-glyph" aria-hidden="true">EN</span><span class="language-level">Intermedio</span></div>
             <h3>Inglés</h3>
             <p>He viajado por todo el mundo, me he defendido y, sobre todo, me he divertido comunicándome en inglés. En el ámbito laboral tengo un nivel intermedio que me permite comprender, expresarme y hacerme entender en situaciones habituales.</p>
           </article>
           <article class="language-card language-valencian">
-            <div class="language-card-top"><span class="language-emoji" aria-hidden="true">🟡🔴</span><span class="language-level">Comprensión alta · Expresión coloquial</span></div>
+            <div class="language-card-top"><span class="language-glyph" aria-hidden="true">l·l</span><span class="language-level">Comprensión alta · Expresión coloquial</span></div>
             <h3>Catalán / Valenciano</h3>
             <p>La convivencia en estas tierras y mi cercanía con su gente me han permitido comprender perfectamente ambas variantes y mantener conversaciones con expresiones coloquiales. Me falta ese último empujón para hablarlas con más soltura y frecuencia.</p>
           </article>
