@@ -1327,11 +1327,12 @@
       <div class="panel" style="display: grid; gap: var(--space-md);">
         <div class="filter-toolbar">
           <div class="filter-buttons" role="group" aria-label="Filtrar cursos y certificaciones">
-            <button type="button" class="btn btn-subtle" data-cert-filter="all" aria-pressed="true" onclick="setCertFilter('all')">Todos (14)</button>
+            <button type="button" class="btn btn-subtle" data-cert-filter="all" aria-pressed="true" onclick="setCertFilter('all')">Todos (15)</button>
             <button type="button" class="btn btn-subtle" data-cert-filter="sistemas" aria-pressed="false" onclick="setCertFilter('sistemas')">Sistemas y Cloud</button>
             <button type="button" class="btn btn-subtle" data-cert-filter="ciber" aria-pressed="false" onclick="setCertFilter('ciber')">Ciberseguridad y Redes</button>
             <button type="button" class="btn btn-subtle" data-cert-filter="docencia" aria-pressed="false" onclick="setCertFilter('docencia')">Docencia</button>
-            <button type="button" class="btn btn-subtle" data-cert-filter="otros" aria-pressed="false" onclick="setCertFilter('otros')">Web y PRL</button>
+            <button type="button" class="btn btn-subtle" data-cert-filter="web" aria-pressed="false" onclick="setCertFilter('web')">Desarrollo Web</button>
+            <button type="button" class="btn btn-subtle" data-cert-filter="prl" aria-pressed="false" onclick="setCertFilter('prl')">Prevención de Riesgos Laborales (PRL)</button>
           </div>
           <div class="field-group" style="min-width: 210px;">
             <label for="cert-sort" class="data-label">Ordenar listado</label>
@@ -1678,13 +1679,13 @@
       { year: 2025, title: `Red Hat Enterprise Linux Certified System Administrator (RHCSA)`, org: `Red Hat`, area: `sistemas`, label: `Sistemas y Cloud` },
       { year: 2025, title: `Virtualization with VMware and Microsoft`, org: `Virtualización`, area: `sistemas`, label: `Sistemas y Cloud` },
       { year: 2024, title: `Ciberseguridad para Industria 4.0`, org: `Mainjobs & Cisco`, area: `ciber`, label: `Ciberseguridad` },
-      { year: 2024, title: `Desarrollo de Aplicaciones con Tecnologías Web`, org: `Formación Técnica`, area: `otros`, label: `Desarrollo Web` },
-      { year: 2024, title: `PRL Telco 1 Espacios Confinados`, org: `Prevención Telecomunicaciones`, area: `otros`, label: `PRL Telecomunicaciones` },
+      { year: 2024, title: `Desarrollo de Aplicaciones con Tecnologías Web`, org: `Formación Técnica`, area: `web`, label: `Desarrollo Web` },
+      { year: 2024, title: `PRL Telco 1 Espacios Confinados`, org: `Prevención Telecomunicaciones`, area: `prl`, label: `Prevención de Riesgos Laborales` },
       { year: 2022, title: `Defensa de la Red — Ciberseguridad`, org: `Cisco Academy`, area: `ciber`, label: `Ciberseguridad` },
       { year: 2022, title: `Soporte y Seguridad de Red`, org: `Cisco Academy`, area: `ciber`, label: `Ciberseguridad` },
       { year: 2022, title: `Fundamentos Python`, org: `Cisco Academy`, area: `ciber`, label: `Programación y Redes` },
       { year: 2005, title: `CCNA Cisco`, org: `DGA y CESTE`, area: `ciber`, label: `Redes Cisco` },
-      { year: 2025, title: `Técnicas Avanzadas para Trabajos Verticales`, org: `INAEM`, area: `otros`, label: `PRL Trabajos Verticales` }
+      { year: 2025, title: `Técnicas Avanzadas para Trabajos Verticales`, org: `INAEM`, area: `prl`, label: `Prevención de Riesgos Laborales` }
     ];
 
     // =========================================================================
