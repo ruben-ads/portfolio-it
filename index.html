@@ -849,6 +849,27 @@
     @media(max-width:760px){.lab-host-layout{grid-template-columns:1fr}.lab-vm-stack{grid-template-columns:repeat(3,minmax(0,1fr))}.lab-vm-stack .lab-node{min-height:130px}.lab-purpose-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:520px){.lab-infographic-head{align-items:flex-start}.lab-motto{width:100%;text-align:center}.lab-lxc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-node{min-height:130px}.lab-vm-stack{grid-template-columns:1fr}.lab-vm-stack .lab-node{min-height:100px}.lab-purpose-row{grid-template-columns:1fr}.lab-access{gap:.5rem}.lab-access-card span{font-size:.68rem}.lab-legend span{min-width:55px;font-size:.62rem}.lab-slogan{letter-spacing:.07em}}
 
+    /* Interactive service detail panel */
+    .lab-node{width:100%;font:inherit;color:inherit;cursor:pointer;text-align:center}
+    .lab-node:focus-visible{outline:2px solid #a6ffc1;outline-offset:3px}
+    .lab-node .lab-node-hint{display:block;color:#86eaa6;font-size:.62rem;margin-top:.35rem;letter-spacing:.04em}
+    .lab-node.is-selected{border-color:#a6ffc1;box-shadow:0 0 0 1px #42f58b,0 0 22px #42f58b40;background:linear-gradient(160deg,#0d5030,#062417)}
+    .lab-node .lab-node-desc{display:block;color:#b9e8c7;font-size:.64rem;line-height:1.35;margin-top:.28rem;min-height:2.1em}
+    .lab-detail{margin:1rem 0 0;border:1px solid rgba(66,245,139,.75);border-radius:13px;overflow:hidden;background:#020e08;box-shadow:0 0 25px #42f58b20}
+    .lab-detail-bar{display:flex;align-items:center;gap:.45rem;padding:.65rem .85rem;background:linear-gradient(90deg,#0b3824,#061b11);border-bottom:1px solid rgba(66,245,139,.35)}
+    .lab-detail-dots{display:flex;gap:5px;margin-right:.35rem}
+    .lab-detail-dots i{width:8px;height:8px;border-radius:50%;background:#42f58b;display:block}
+    .lab-detail-bar strong{color:#caffd8;font:700 .72rem var(--font-label);letter-spacing:.08em}
+    .lab-detail-bar span{margin-left:auto;color:#83c99a;font: .65rem var(--font-label)}
+    .lab-detail-body{padding:1rem clamp(.8rem,2vw,1.25rem);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    .lab-detail-kicker{color:#66d98c;font-size:.7rem;margin-bottom:.45rem}
+    .lab-detail-body h4{margin:0 0 .6rem;color:#effff3;font-size:1rem}
+    .lab-detail-body p{margin:.35rem 0;color:#c1e6cb;font-size:.78rem;line-height:1.65}
+    .lab-detail-body .lab-detail-prompt{color:#74e99b}
+    .lab-detail-body .lab-detail-prompt b{color:#effff3}
+    .lab-detail-tip{margin-top:.7rem!important;padding-top:.65rem;border-top:1px dashed rgba(66,245,139,.3);color:#92cba3!important}
+    @media(max-width:520px){.lab-node .lab-node-desc{font-size:.61rem}.lab-detail-bar span{display:none}}
+
     /* Responsive breakpoints */
     @media (max-width: 960px) {
       .hero-top,
@@ -1122,7 +1143,15 @@
             <div class="lab-lxc-zone">
               <h4 class="lab-zone-title"><i>⬡</i> CONTENEDORES LXC</h4>
               <div class="lab-lxc-grid">
-                <div class="lab-node"><span class="lab-ct">CT 101</span><span class="lab-icon">📊</span><strong>Zabbix + Grafana</strong><small>192.168.0.115</small></div>
+<button type="button" class="lab-node" data-lab-id="101" aria-pressed="false"><span class="lab-ct">CT 101</span><span class="lab-icon">📊</span><strong>Zabbix + Grafana</strong><small>192.168.0.115</small><span class="lab-node-desc">Monitoriza la infraestructura y presenta métricas y gráficas.</span><span class="lab-node-hint">＋ VER DETALLES</span></button>
+<button type="button" class="lab-node" data-lab-id="103" aria-pressed="false"><span class="lab-ct">CT 103</span><span class="lab-icon">🪶</span><strong>Apache</strong><small>192.168.0.112</small><span class="lab-node-desc">Servidor web para publicar contenido y aplicaciones web.</span><span class="lab-node-hint">＋ VER DETALLES</span></button>
+<button type="button" class="lab-node" data-lab-id="104" aria-pressed="false"><span class="lab-ct">CT 104</span><span class="lab-icon">🟩</span><strong>Nginx Proxy Manager</strong><small>192.168.0.100</small><span class="lab-node-desc">Proxy inverso y gestión de certificados SSL.</span><span class="lab-node-hint">＋ VER DETALLES</span></button>
+<button type="button" class="lab-node" data-lab-id="105" aria-pressed="false"><span class="lab-ct">CT 105</span><span class="lab-icon">🛡️</span><strong>Fail2Ban UI</strong><small>192.168.0.135</small><span class="lab-node-desc">Panel centralizado para gestionar Fail2Ban.</span><span class="lab-node-hint">＋ VER DETALLES</span></button>
+<button type="button" class="lab-node" data-lab-id="106" aria-pressed="false"><span class="lab-ct">CT 106</span><span class="lab-icon">🔐</span><strong>WireGuard VPN</strong><small>192.168.0.254</small><span class="lab-node-desc">Acceso remoto seguro a la red local.</span><span class="lab-node-hint">＋ VER DETALLES</span></button>
+<button type="button" class="lab-node" data-lab-id="107" aria-pressed="false"><span class="lab-ct">CT 107</span><span class="lab-icon">🟢</span><strong>Uptime Kuma</strong><small>192.168.0.103</small><span class="lab-node-desc">Comprueba la disponibilidad de servicios.</span><span class="lab-node-hint">＋ VER DETALLES</span></button>
+<button type="button" class="lab-node" data-lab-id="108" aria-pressed="false"><span class="lab-ct">CT 108</span><span class="lab-icon">🏠</span><strong>Homarr</strong><small>192.168.0.104</small><span class="lab-node-desc">Panel de inicio con acceso centralizado a servicios.</span><span class="lab-node-hint">＋ VER DETALLES</span></button>
+<button type="button" class="lab-node" data-lab-id="109" aria-pressed="false"><span class="lab-ct">CT 109</span><span class="lab-icon">🔗</span><strong>n8n</strong><small>192.168.0.109</small><span class="lab-node-desc">Automatización de tareas y workflows.</span><span class="lab-node-hint">＋ VER DETALLES</span></button>
+              </div>
                 <div class="lab-node"><span class="lab-ct">CT 103</span><span class="lab-icon">🪶</span><strong>Apache</strong><small>192.168.0.112</small></div>
                 <div class="lab-node"><span class="lab-ct">CT 104</span><span class="lab-icon">🟩</span><strong>Nginx Proxy Manager</strong><small>192.168.0.100</small></div>
                 <div class="lab-node"><span class="lab-ct">CT 105</span><span class="lab-icon">🛡️</span><strong>Fail2Ban UI</strong><small>192.168.0.135</small></div>
@@ -1136,7 +1165,10 @@
             <div class="lab-vm-zone">
               <h4 class="lab-zone-title"><i>▣</i> MÁQUINAS VIRTUALES (VM)</h4>
               <div class="lab-vm-stack">
-                <div class="lab-node"><span class="lab-icon">🟢</span><strong>OpenVAS</strong><small>192.168.0.17</small></div>
+<button type="button" class="lab-node" data-lab-id="vm-openvas" aria-pressed="false"><span class="lab-ct">MÁQUINA VIRTUAL</span><span class="lab-icon">🟢</span><strong>OpenVAS</strong><small>192.168.0.17</small><span class="lab-node-desc">Escaneo de vulnerabilidades.</span><span class="lab-node-hint">＋ VER DETALLES</span></button>
+<button type="button" class="lab-node" data-lab-id="vm-wazuh" aria-pressed="false"><span class="lab-ct">MÁQUINA VIRTUAL</span><span class="lab-icon">🦊</span><strong>Wazuh</strong><small>192.168.0.21</small><span class="lab-node-desc">SIEM, recopilación de logs y detección de amenazas.</span><span class="lab-node-hint">＋ VER DETALLES</span></button>
+<button type="button" class="lab-node" data-lab-id="vm-kali" aria-pressed="false"><span class="lab-ct">MÁQUINA VIRTUAL</span><span class="lab-icon">🐉</span><strong>Kali Linux</strong><small>192.168.0.26</small><span class="lab-node-desc">Entorno de auditoría y pentesting.</span><span class="lab-node-hint">＋ VER DETALLES</span></button>
+              </div>
                 <div class="lab-node"><span class="lab-icon">🦊</span><strong>Wazuh</strong><small>192.168.0.21</small></div>
                 <div class="lab-node"><span class="lab-icon">🐉</span><strong>Kali Linux</strong><small>192.168.0.26</small></div>
               </div>
@@ -1144,6 +1176,16 @@
           </div>
         </div>
 
+        <div class="lab-detail" id="lab-detail" aria-live="polite">
+          <div class="lab-detail-bar"><span class="lab-detail-dots"><i></i><i></i><i></i></span><strong>CONSOLA · DETALLES DEL SERVICIO</strong><span>HOME-LAB / PROXMOX</span></div>
+          <div class="lab-detail-body">
+            <div class="lab-detail-kicker">// SELECCIONA UN CONTENEDOR LXC O UNA MÁQUINA VIRTUAL</div>
+            <h4 id="lab-detail-title">Explora los servicios del laboratorio</h4>
+            <p class="lab-detail-prompt"><b>root@home-lab:~#</b> Haz clic en cualquiera de los bloques de arriba.</p>
+            <p id="lab-detail-description">Aquí aparecerá una explicación breve de su función, el servicio que proporciona y su dirección IP.</p>
+            <p class="lab-detail-tip" id="lab-detail-extra">Los detalles se muestran en este panel sin salir de la infografía.</p>
+          </div>
+        </div>
         <div class="lab-purpose-row">
           <div class="lab-purpose"><b>▥</b><span><strong>Zabbix</strong><br>Monitorización y gráficas</span></div>
           <div class="lab-purpose"><b>▤</b><span><strong>Wazuh</strong><br>SIEM y detección de amenazas</span></div>
@@ -2127,6 +2169,30 @@
       }).join(``);
     }
 
+    // Detalles interactivos de contenedores LXC y máquinas virtuales
+    var LAB_DETAILS = {"101":{"name":"Zabbix + Grafana","ip":"192.168.0.115","summary":"Monitoriza la infraestructura y presenta métricas y gráficas.","detail":"Monitorización de infraestructura y visualización de métricas.","type":"Contenedor LXC","id":"CT 101"},"103":{"name":"Apache","ip":"192.168.0.112","summary":"Servidor web para publicar contenido y aplicaciones web.","detail":"Servicio web Apache.","type":"Contenedor LXC","id":"CT 103"},"104":{"name":"Nginx Proxy Manager","ip":"192.168.0.100","summary":"Proxy inverso y gestión de certificados SSL.","detail":"Publica servicios internos mediante proxy inverso y certificados SSL.","type":"Contenedor LXC","id":"CT 104"},"105":{"name":"Fail2Ban UI","ip":"192.168.0.135","summary":"Panel centralizado para gestionar Fail2Ban.","detail":"Supervisión y gestión centralizada de Fail2Ban en los contenedores.","type":"Contenedor LXC","id":"CT 105"},"106":{"name":"WireGuard VPN","ip":"192.168.0.254","summary":"Acceso remoto seguro a la red local.","detail":"Túnel VPN para acceder de forma segura a la red local.","type":"Contenedor LXC","id":"CT 106"},"107":{"name":"Uptime Kuma","ip":"192.168.0.103","summary":"Comprueba la disponibilidad de servicios.","detail":"Monitorización de disponibilidad y estado de los servicios.","type":"Contenedor LXC","id":"CT 107"},"108":{"name":"Homarr","ip":"192.168.0.104","summary":"Panel de inicio con acceso centralizado a servicios.","detail":"Dashboard centralizado para acceder a las aplicaciones del laboratorio.","type":"Contenedor LXC","id":"CT 108"},"109":{"name":"n8n","ip":"192.168.0.109","summary":"Automatización de tareas y workflows.","detail":"Plataforma de automatización mediante flujos de trabajo.","type":"Contenedor LXC","id":"CT 109"},"vm-openvas":{"name":"OpenVAS","ip":"192.168.0.17","summary":"Escaneo de vulnerabilidades.","detail":"Analiza sistemas y servicios para detectar vulnerabilidades.","type":"Máquina virtual","id":"VM"},"vm-wazuh":{"name":"Wazuh","ip":"192.168.0.21","summary":"SIEM, recopilación de logs y detección de amenazas.","detail":"Recoge y monitoriza logs para la detección y análisis de amenazas.","type":"Máquina virtual","id":"VM"},"vm-kali":{"name":"Kali Linux","ip":"192.168.0.26","summary":"Entorno de auditoría y pentesting.","detail":"Sistema orientado a auditorías de seguridad y pruebas de penetración.","type":"Máquina virtual","id":"VM"}};
+    function initLabDetails() {
+      var nodes = document.querySelectorAll('.lab-node[data-lab-id]');
+      var title = document.getElementById('lab-detail-title');
+      var description = document.getElementById('lab-detail-description');
+      var extra = document.getElementById('lab-detail-extra');
+      if (!nodes.length || !title || !description || !extra) return;
+      nodes.forEach(function(node) {
+        node.addEventListener('click', function() {
+          var info = LAB_DETAILS[node.getAttribute('data-lab-id')];
+          if (!info) return;
+          nodes.forEach(function(item) {
+            var active = item === node;
+            item.classList.toggle('is-selected', active);
+            item.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          title.textContent = info.name + ' · ' + info.id;
+          description.textContent = info.detail;
+          extra.textContent = '// ' + info.type + ' · IP: ' + info.ip + ' · ' + info.summary;
+        });
+      });
+    }
+
     // =========================================================================
     // REVELADO PROGRESIVO CON INTERSECTION OBSERVER E INICIALIZACIÓN
     // =========================================================================
@@ -2187,6 +2253,7 @@
       renderCertsTable();
       initScrollReveal();
       initKeyboardSvgHandlers();
+      initLabDetails();
     });
   </script>
 </body>
