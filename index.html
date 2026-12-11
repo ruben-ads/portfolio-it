@@ -541,6 +541,20 @@
     @keyframes interestReveal{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
     @media(max-width:420px){.interest-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.interest-tab{min-height:76px}}
 
+    .language-showcase{display:grid;gap:var(--space-md);margin-top:.25rem}
+    .language-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-md)}
+    .language-card{position:relative;display:grid;align-content:start;gap:.7rem;min-width:0;padding:1.25rem;border:1px solid var(--outline);border-radius:var(--rounded-lg);background:var(--panel-gradient);box-shadow:0 8px 24px #0002;transition:transform .2s ease,border-color .2s ease}
+    .language-card:hover{transform:translateY(-4px);border-color:var(--primary)}
+    .language-card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+    .language-emoji{font-size:2rem;line-height:1.2}
+    .language-level{padding:.35rem .65rem;border:1px solid color-mix(in srgb,var(--primary) 45%,var(--outline));border-radius:999px;background:color-mix(in srgb,var(--primary) 10%,var(--surface-container));font:600 .68rem var(--font-label);color:var(--primary);text-align:center}
+    .language-card h3{margin:0;color:var(--on-surface);font:650 1.25rem var(--font-headline)}
+    .language-card p{margin:0;color:var(--on-surface-variant);font-size:.9rem;line-height:1.65}
+    .language-spanish{border-top:3px solid #d65b50}
+    .language-english{border-top:3px solid #4d91c8}
+    .language-valencian{border-top:3px solid #d5a62e}
+    @media(max-width:760px){.language-grid{grid-template-columns:1fr}.language-card{padding:1.1rem}}
+
     /* Filter Bar for Experience and Certifications */
     .filter-toolbar {
       display: grid;
