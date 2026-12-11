@@ -2191,34 +2191,36 @@
     </script>
 
     <script>
-      // Logotipos en color para fabricantes y pictogramas visibles para conceptos técnicos.
+      // Logotipos específicos y reconocibles para Windows, Microsoft 365 y Hyper-V.
       (() => {
+        const dashboard = 'https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/';
         const icons = {
-          'Windows':['simple','microsoft','737373'],'Linux':['simple','linux','FCC624'],
-          'WireGuard':['simple','wireguard','88171A'],'Zabbix':['simple','zabbix','D40000'],
-          'Wazuh':['simple','wazuh','00A9E0'],'OpenVAS':['simple','greenbone','7AC143'],
-          'n8n':['simple','n8n','EA4B71'],'Moodle':['simple','moodle','F98012'],
-          'Soporte remoto':['lucide','headset','63C7D6'],'Formación digital':['lucide','graduation-cap','87D69B'],
-          'Jira':['simple','jira','2684FF'],'Microsoft':['simple','microsoft','737373'],
-          'Microsoft 365':['simple','microsoft365','D83B01'],'Office 365':['simple','microsoft365','D83B01'],
-          'Windows Server':['simple','microsoft','737373'],'Veeam':['simple','veeam','00B336'],
-          'Hyper-V':['simple','microsoft','0078D4'],'VMware':['simple','vmware','607078'],
-          'Proxmox':['simple','proxmox','E57000'],'CCTV':['lucide','cctv','87D69B'],
-          'UniFi':['simple','ubiquiti','0559C9'],'Fibra':['lucide','network','63C7D6'],
+          'Windows':['dashboard','microsoft-windows.svg'],'Windows Server':['dashboard','microsoft-windows.svg'],
+          'Microsoft 365':['dashboard','microsoft-365.svg'],'Office 365':['dashboard','microsoft-365.svg'],
+          'Hyper-V':['lucide','layers','#1687e8'],
+          'Microsoft':['dashboard','microsoft.svg'],
+          'Linux':['simple','linux','FCC624'],'WireGuard':['simple','wireguard','88171A'],
+          'Zabbix':['simple','zabbix','D40000'],'Wazuh':['simple','wazuh','00A9E0'],
+          'OpenVAS':['simple','greenbone','7AC143'],'n8n':['simple','n8n','EA4B71'],
+          'Moodle':['simple','moodle','F98012'],'Soporte remoto':['lucide','headset','#63c7d6'],
+          'Formación digital':['lucide','graduation-cap','#87d69b'],'Jira':['simple','jira','2684FF'],
+          'Veeam':['simple','veeam','00B336'],'VMware':['simple','vmware','607078'],
+          'Proxmox':['simple','proxmox','E57000'],'CCTV':['lucide','cctv','#87d69b'],
+          'UniFi':['simple','ubiquiti','0559C9'],'Fibra':['lucide','network','#63c7d6'],
           'Zendesk':['simple','zendesk','03363D'],'3CX':['simple','3cx','F05A28'],
-          'Active Directory':['simple','microsoft','737373'],'Citrix':['simple','citrix','452170'],
+          'Active Directory':['dashboard','microsoft.svg'],'Citrix':['simple','citrix','452170'],
           'SAP':['simple','sap','0FA6D6'],'Salesforce':['simple','salesforce','00A1E0'],
-          'Service Desk':['lucide','ticket-check','E8B954'],
-          'Trabajo técnico':['lucide','wrench','E8B954'],'Prevención':['lucide','shield-check','87D69B'],
-          'Trabajo en equipo':['lucide','users','63C7D6'],'Redes':['lucide','network','63C7D6'],
-          'Firewalls':['lucide','shield-check','87D69B'],'Automatización':['lucide','workflow','63C7D6'],
-          'Montaje de equipos':['lucide','monitor','63C7D6'],'Racks':['lucide','server','87D69B'],
-          'Tutorización':['lucide','graduation-cap','E8B954'],'Hardware':['lucide','cpu','63C7D6'],
-          'Seguridad':['lucide','shield-check','87D69B'],'Atención al usuario':['lucide','headset','63C7D6'],
-          'I+D':['lucide','flask-conical','E8B954'],'Autenticación':['lucide','fingerprint','63C7D6'],
-          'Monitorización':['lucide','activity','87D69B'],'Virtualización':['lucide','layers','63C7D6'],
-          'Control de acceso':['lucide','key-round','E8B954'],'Configuración':['lucide','settings','63C7D6'],
-          'Reparación':['lucide','wrench','E8B954']
+          'Service Desk':['lucide','ticket-check','#e8b954'],
+          'Trabajo técnico':['lucide','wrench','#e8b954'],'Prevención':['lucide','shield-check','#87d69b'],
+          'Trabajo en equipo':['lucide','users','#63c7d6'],'Redes':['lucide','network','#63c7d6'],
+          'Firewalls':['lucide','shield-check','#87d69b'],'Automatización':['lucide','workflow','#63c7d6'],
+          'Montaje de equipos':['lucide','monitor','#63c7d6'],'Racks':['lucide','server','#87d69b'],
+          'Tutorización':['lucide','graduation-cap','#e8b954'],'Hardware':['lucide','cpu','#63c7d6'],
+          'Seguridad':['lucide','shield-check','#87d69b'],'Atención al usuario':['lucide','headset','#63c7d6'],
+          'I+D':['lucide','flask-conical','#e8b954'],'Autenticación':['lucide','fingerprint','#63c7d6'],
+          'Monitorización':['lucide','activity','#87d69b'],'Virtualización':['lucide','layers','#63c7d6'],
+          'Control de acceso':['lucide','key-round','#e8b954'],'Configuración':['lucide','settings','#63c7d6'],
+          'Reparación':['lucide','wrench','#e8b954']
         };
         document.querySelectorAll('.career-tags span').forEach(tag => {
           if (tag.querySelector('img')) return;
@@ -2230,10 +2232,12 @@
           img.alt = '';
           img.setAttribute('aria-hidden','true');
           img.loading = 'lazy';
-          img.src = provider === 'simple'
-            ? 'https://cdn.simpleicons.org/' + slug + '/' + color
-            : 'https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' + slug + '.svg';
-          if (provider === 'lucide') img.style.filter = 'brightness(0) saturate(100%) invert(83%) sepia(22%) saturate(650%) hue-rotate(115deg) drop-shadow(0 1px 2px #0005)';
+          if (provider === 'dashboard') img.src = dashboard + slug;
+          else if (provider === 'simple') img.src = 'https://cdn.simpleicons.org/' + slug + '/' + color;
+          else {
+            img.src = 'https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' + slug + '.svg';
+            img.style.filter = 'brightness(0) saturate(100%) invert(53%) sepia(75%) saturate(1100%) hue-rotate(174deg) drop-shadow(0 1px 2px #0005)';
+          }
           img.onerror = () => { img.remove(); tag.classList.add('career-icon-fallback'); };
           tag.prepend(img);
           tag.title = tag.textContent.trim();
