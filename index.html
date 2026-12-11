@@ -1147,6 +1147,7 @@
           <div>
             <span class="data-label">Mapa temporal 1996–2026</span>
             <h3 class="subhead">Continuidad profesional por área de desempeño</h3>
+            <p class="prose" style="font-size:0.88rem; margin-top:0.35rem;">Escala visual ampliada desde 2010 para dar más detalle a la etapa reciente; los años y periodos siguen su orden cronológico.</p>
           </div>
           <div class="legend-row">
             <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span>SysAdmin y Ciberseguridad</span>
@@ -1161,21 +1162,21 @@
             <!-- Gridlines and year axis -->
             <g stroke="var(--outline-variant)" stroke-width="1">
               <line x1="40" y1="20" x2="40" y2="175"/>
-              <line x1="180" y1="20" x2="180" y2="175"/>
-              <line x1="320" y1="20" x2="320" y2="175"/>
-              <line x1="460" y1="20" x2="460" y2="175"/>
-              <line x1="600" y1="20" x2="600" y2="175"/>
-              <line x1="740" y1="20" x2="740" y2="175"/>
+              <line x1="115" y1="20" x2="115" y2="175"/>
+              <line x1="190" y1="20" x2="190" y2="175"/>
+              <line x1="289.4" y1="20" x2="289.4" y2="175"/>
+              <line x1="486.3" y1="20" x2="486.3" y2="175"/>
+              <line x1="683.1" y1="20" x2="683.1" y2="175"/>
               <line x1="880" y1="20" x2="880" y2="175"/>
               <line x1="40" y1="175" x2="890" y2="175" stroke="var(--outline)"/>
             </g>
             <g fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" text-anchor="middle">
               <text x="40" y="195">1996</text>
-              <text x="180" y="195">2001</text>
-              <text x="320" y="195">2006</text>
-              <text x="460" y="195">2011</text>
-              <text x="600" y="195">2016</text>
-              <text x="740" y="195">2021</text>
+              <text x="115" y="195">2001</text>
+              <text x="190" y="195">2006</text>
+              <text x="289.4" y="195">2011</text>
+              <text x="486.3" y="195">2016</text>
+              <text x="683.1" y="195">2021</text>
               <text x="880" y="195">2026</text>
             </g>
             <!-- Bars populated dynamically by JS for exact proportional scaling -->
@@ -1698,7 +1699,17 @@
       var maxYear = 2027;
       var xStart = 40;
       var xEnd = 880;
-      var scale = (xEnd - xStart) / (maxYear - minYear);
+      var pivotYear = 2010;
+      var pivotX = 250;
+      // Escala temporal no lineal: 1996–2010 ocupa el 25% y 2010–2026 el 75%.
+      // Así se conserva el orden y la duración relativa dentro de cada tramo,
+      // pero se amplía visualmente la etapa más reciente.
+      var mapYearToX = function(year) {
+        if (year <= pivotYear) {
+          return xStart + (year - minYear) * ((pivotX - xStart) / (pivotYear - minYear));
+        }
+        return pivotX + (year - pivotYear) * ((xEnd - pivotX) / (maxYear - pivotYear));
+      };
 
       // Assign lanes to avoid horizontal overlap across 1996-2026
       var lanes = [30, 74, 118];
@@ -1720,9 +1731,10 @@
       var html = ``;
       for (var i = 0; i < EXPERIENCES.length; i++) {
         var exp = EXPERIENCES[i];
-        var x = xStart + (exp.startYear - minYear) * scale;
-        var rawW = (exp.endYear - exp.startYear) * scale;
-        var w = Math.max(rawW, 18);
+        var x = mapYearToX(exp.startYear);
+        var endX = mapYearToX(exp.endYear);
+        var rawW = endX - x;
+        var w = Math.max(rawW, 12);
         var laneIdx = laneMap[exp.id] !== undefined ? laneMap[exp.id] : 0;
         var y = lanes[laneIdx];
         var isSelected = appState.activeExpId === exp.id;
