@@ -1012,6 +1012,12 @@
     .career-card ul { margin: 0; padding-left: 1.15rem; display: grid; gap: .38rem; color: var(--on-surface-variant); font-size: .88rem; line-height: 1.55; }
     .career-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: var(--space-sm); }
     .career-tags span { padding: .2rem .48rem; border: var(--hairline); border-radius: 4px; background: var(--background); color: var(--on-surface-variant); font-family: var(--font-label); font-size: .67rem; }
+
+    /* Logotipos oficiales en las tecnologías de cada experiencia */
+    .career-tags span { display:inline-flex; align-items:center; gap:.38rem; min-height:34px; padding:.28rem .58rem; border-radius:6px; background:linear-gradient(145deg,var(--surface-container-high),var(--background)); transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+    .career-tags span:hover { transform:translateY(-2px); border-color:var(--primary); background:var(--surface-container-high); }
+    .career-tech-icon { width:21px; height:21px; object-fit:contain; flex:0 0 21px; }
+    .career-tags span:has(.career-tech-icon) { color:var(--on-surface); }
     .career-complementary { background: var(--surface-container-low); }
     .career-footnote { margin: 0; color: var(--on-surface-variant); font-size: .78rem; }
     @media (max-width: 760px) {
@@ -2182,5 +2188,36 @@
         });
       })();
     </script>
-</body>
+
+    <script>
+      // Asocia cada tecnología mencionada en la experiencia con su logotipo de marca.
+      (() => {
+        const logos = {
+          'Windows':'microsoftwindows','Linux':'linux','WireGuard':'wireguard','Zabbix':'zabbix','Wazuh':'wazuh','OpenVAS':'greenbone','n8n':'n8n',
+          'Moodle':'moodle','Jira':'jira','Microsoft 365':'microsoft365','Veeam':'veeam','Hyper-V':'microsoft','VMware':'vmware','Proxmox':'proxmox',
+          'UniFi':'ubiquiti','Zendesk':'zendesk','3CX':'3cx','Active Directory':'microsoft','Office 365':'microsoft365','Citrix':'citrix','SAP':'sap'
+        };
+        document.querySelectorAll('.career-tags span').forEach(tag => {
+          if (tag.querySelector('img')) return;
+          const label = tag.textContent.trim();
+          const names = label === 'Windows / Linux' ? ['Windows','Linux'] : [label];
+          const known = names.filter(name => logos[name]);
+          if (!known.length) return;
+          const text = document.createTextNode(label);
+          tag.textContent = '';
+          known.forEach(name => {
+            const img = document.createElement('img');
+            img.className = 'career-tech-icon';
+            img.src = 'https://cdn.simpleicons.org/' + logos[name];
+            img.alt = name;
+            img.loading = 'lazy';
+            img.onerror = () => img.remove();
+            tag.appendChild(img);
+          });
+          tag.appendChild(text);
+          tag.title = 'Tecnología: ' + label;
+        });
+      })();
+    </script>
+\n</body>
 </html>
