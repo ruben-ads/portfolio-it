@@ -1063,6 +1063,74 @@
     @media(max-width:900px){.contact-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.contact-links{grid-template-columns:1fr}.contact-link{min-height:68px}}
 
+  
+    /* Ajustes específicos para móviles */
+    @media (max-width: 640px) {
+      html, body { width:100%; min-width:0; font-size:15px; }
+      .page-grid { width:100%; max-width:100%; padding:1rem .85rem 2.5rem; gap:2rem; overflow:visible; }
+      .hero-section { gap:1.15rem; padding-bottom:1.25rem; }
+      .hero-top { grid-template-columns:minmax(0,1fr)!important; gap:1.25rem; }
+      .display-title { font-size:clamp(2.15rem, 11vw, 3.2rem); overflow-wrap:anywhere; }
+      .section-title { font-size:clamp(1.45rem,7vw,2rem); }
+      .subhead { font-size:1.15rem; }
+      .data-label { overflow-wrap:anywhere; }
+      .section-nav { gap:.4rem; }
+      .nav-anchor { flex:1 1 auto; justify-content:center; padding:.55rem .65rem; font-size:.68rem; }
+      .panel, .exp-card, .career-card, .fp-highlight { padding:1rem; }
+      .hero-actions { display:grid; grid-template-columns:1fr; }
+      .hero-actions .btn { width:100%; }
+      .metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+      .metric-tile { padding:.85rem; }
+      .metric-value { font-size:1.65rem; }
+      .career-evolution, .career-grid, .competency-layout, .profile-split,
+      .projects-grid, .language-grid, .fp-qualifications { grid-template-columns:minmax(0,1fr)!important; }
+      .career-card-top, .exp-header, .comp-card-head { grid-template-columns:minmax(0,1fr); align-items:flex-start; }
+      .career-type { text-align:left; }
+      .career-card h3 { font-size:1.12rem; }
+      .career-tags { gap:.35rem; }
+      .career-tags span { max-width:100%; font-size:.65rem; }
+      .career-tech-icon { width:22px; height:22px; flex-basis:22px; }
+      .filter-toolbar { grid-template-columns:minmax(0,1fr); }
+      .filter-buttons { gap:.4rem; }
+      .filter-buttons .btn { flex:1 1 auto; }
+      .field-group { min-width:0; }
+      .topology-layout { grid-template-columns:minmax(0,1fr); }
+      .topology-controls { align-items:stretch; }
+      .mode-switch { width:100%; }
+      .mode-switch .btn { flex:1 1 auto; }
+      .topology-canvas-wrap { min-height:0; padding:.4rem; overflow-x:auto; justify-content:flex-start; }
+      .topology-svg { min-width:620px; min-height:0; }
+      .timeline-svg { min-width:700px; }
+      .svg-scroll-wrap { max-width:100%; }
+      .table-wrap { max-width:100%; }
+      .data-table { min-width:620px; }
+      .interest-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .interest-tab { min-height:76px; }
+      .language-card { padding:1rem; }
+      .fp-highlight-heading { align-items:flex-start; }
+      .fp-sanvalero-logo { width:58px; height:72px; }
+      .contact-links { grid-template-columns:minmax(0,1fr)!important; }
+      .contact-link { min-height:64px; padding:.8rem; }
+      .site-footer { grid-template-columns:minmax(0,1fr); gap:1rem; }
+      .project-sync-note { padding:.85rem; }
+      .project-sync-note a { white-space:normal; overflow-wrap:anywhere; }
+      .specialization-panel { padding:1rem; }
+      .specialization-pillars { grid-template-columns:minmax(0,1fr); }
+      .specialization-pillar { min-height:0; }
+    }
+    @media (max-width: 380px) {
+      .page-grid { padding-left:.7rem; padding-right:.7rem; }
+      .metrics-grid { grid-template-columns:minmax(0,1fr); }
+      .metric-tile { padding:.8rem; }
+      .nav-anchor { font-size:.63rem; }
+      .contact-link { font-size:.78rem; }
+      .career-tags span { white-space:normal; overflow-wrap:anywhere; }
+    }
+    @media (hover:none) {
+      .career-card:hover, .career-stage:hover, .language-card:hover,
+      .contact-link:hover, .interest-tab:hover { transform:none; }
+    }
+
   </style>
 </head>
 <body>
