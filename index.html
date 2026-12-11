@@ -724,6 +724,76 @@
       }
     }
 
+    /* Home Lab architecture */
+    .lab-board {
+      --lab-bg: #071317;
+      --lab-panel: #0e2025;
+      --lab-line: rgba(99,199,214,.34);
+      background:
+        linear-gradient(rgba(99,199,214,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,199,214,.045) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 0%, rgba(35,119,106,.22), transparent 55%),
+        var(--lab-bg);
+      background-size: 26px 26px, 26px 26px, auto, auto;
+      color: #eaf5f4;
+      border: 1px solid rgba(99,199,214,.28);
+      border-radius: 20px;
+      padding: clamp(14px, 2.5vw, 28px);
+      display: grid;
+      gap: 1.25rem;
+      overflow: hidden;
+    }
+    .lab-board-head { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap; }
+    .lab-eyebrow { color:#78d8c0; font:600 .72rem var(--font-label); letter-spacing:.16em; text-transform:uppercase; }
+    .lab-board-title { margin:.25rem 0; color:#f1fbfa; font:700 clamp(1.2rem,2.4vw,1.8rem) var(--font-headline); }
+    .lab-board-subtitle { color:#a4bfbe; margin:0; font-size:.9rem; }
+    .lab-live { display:inline-flex; align-items:center; gap:.5rem; border:1px solid rgba(135,214,155,.35); background:rgba(135,214,155,.08); color:#a9e8b6; padding:.45rem .7rem; border-radius:999px; font:600 .7rem var(--font-label); letter-spacing:.08em; }
+    .lab-live i { width:7px; height:7px; border-radius:50%; background:#87d69b; box-shadow:0 0 12px #87d69b; }
+    .lab-uplink { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:.8rem; max-width:680px; width:100%; margin:.25rem auto 0; }
+    .lab-device { min-width:0; padding:.85rem 1rem; border:1px solid var(--lab-line); background:linear-gradient(145deg,rgba(18,49,55,.96),rgba(9,27,32,.96)); border-radius:13px; text-align:center; }
+    .lab-device strong { display:block; color:#f1fbfa; font:700 .88rem var(--font-label); letter-spacing:.04em; }
+    .lab-device small { display:block; color:#9cbab8; margin-top:.25rem; font-size:.75rem; }
+    .lab-uplink-arrow { color:#64d9b3; font-size:1.35rem; text-align:center; }
+    .lab-edge-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; max-width:780px; width:100%; margin:0 auto; }
+    .lab-edge { border:1px solid rgba(99,199,214,.24); background:rgba(11,35,41,.86); border-radius:12px; padding:.75rem .9rem; text-align:center; }
+    .lab-edge strong { display:block; color:#7ee0c4; font:700 .8rem var(--font-label); }
+    .lab-edge span { display:block; color:#b5c9c7; font-size:.75rem; margin-top:.2rem; }
+    .lab-lan-label { justify-self:center; color:#a9e8d7; border:1px solid rgba(99,199,214,.35); background:#102a30; border-radius:999px; padding:.4rem .9rem; font:700 .76rem var(--font-label); letter-spacing:.06em; }
+    .lab-proxmox { border:1px solid rgba(99,199,214,.55); background:rgba(7,22,27,.82); border-radius:17px; padding:1rem; box-shadow:inset 0 0 32px rgba(32,112,104,.09); }
+    .lab-host-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding:.3rem .2rem 1rem; border-bottom:1px solid rgba(99,199,214,.2); margin-bottom:1rem; }
+    .lab-host-name { color:#f1fbfa; font:700 1.05rem var(--font-headline); }
+    .lab-host-meta { color:#8eb4b1; font-size:.78rem; margin-top:.2rem; }
+    .lab-host-chip { color:#a9e8d7; border:1px solid rgba(99,199,214,.3); padding:.35rem .65rem; border-radius:8px; font:600 .7rem var(--font-label); }
+    .lab-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; }
+    .lab-group { min-width:0; border:1px solid rgba(99,199,214,.2); background:rgba(13,36,42,.76); border-radius:13px; padding:.85rem; }
+    .lab-group h3 { color:#85d9c2; font:700 .78rem var(--font-label); letter-spacing:.08em; text-transform:uppercase; margin:0 0 .65rem; }
+    .lab-services { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+    .lab-service { min-width:0; border:1px solid rgba(160,198,193,.15); background:rgba(5,20,25,.75); border-radius:9px; padding:.65rem; }
+    .lab-service strong { display:block; color:#e7f3f1; font-size:.8rem; line-height:1.35; }
+    .lab-service small { display:block; color:#9bb8b5; font-size:.7rem; line-height:1.45; margin-top:.2rem; overflow-wrap:anywhere; }
+    .lab-service em { display:inline-block; margin-top:.35rem; color:#f0c879; font:600 .62rem var(--font-label); font-style:normal; }
+    .lab-private { border:1px solid rgba(240,189,99,.48); background:linear-gradient(135deg,rgba(45,34,18,.62),rgba(12,28,31,.94)); border-radius:15px; padding:1rem; }
+    .lab-private-head { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:.8rem; }
+    .lab-private h3 { color:#f2d18f; font:700 .95rem var(--font-headline); margin:0; }
+    .lab-private p { color:#c6c2ad; font-size:.78rem; margin:.25rem 0 0; }
+    .lab-private-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
+    .lab-private-node { border:1px solid rgba(240,189,99,.2); background:rgba(12,25,27,.72); border-radius:9px; padding:.7rem; }
+    .lab-private-node strong { display:block; color:#f3e5c4; font-size:.78rem; }
+    .lab-private-node small { display:block; color:#c5b994; font-size:.7rem; margin-top:.2rem; }
+    .lab-notes { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .lab-note { border:1px solid rgba(99,199,214,.18); border-radius:8px; padding:.4rem .6rem; color:#a9c2bf; font-size:.7rem; }
+    .lab-footnote { color:#8ea9a7; font-size:.72rem; line-height:1.55; margin:0; }
+    @media (max-width:760px) {
+      .lab-groups { grid-template-columns:1fr; }
+      .lab-private-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:520px) {
+      .lab-uplink { grid-template-columns:1fr; }
+      .lab-uplink-arrow { transform:rotate(90deg); }
+      .lab-edge-row,.lab-services { grid-template-columns:1fr; }
+      .lab-host-head { align-items:flex-start; }
+    }
+
     /* Responsive breakpoints */
     @media (max-width: 960px) {
       .hero-top,
@@ -948,13 +1018,124 @@
 
       <!-- Quick scroll index -->
       <nav class="section-nav" aria-label="Navegación por secciones del portfolio">
-        <a class="nav-anchor" href="#sec-proyectos">01 · Proyectos</a>
+        <a class="nav-anchor" href="#sec-homelab">01 · Home Lab</a>
         <a class="nav-anchor" href="#sec-competencias">02 · Competencias Técnicas</a>
-        <a class="nav-anchor" href="#sec-trayectoria">03 · Trayectoria (1996–2026)</a>
-        <a class="nav-anchor" href="#sec-certificaciones">04 · Certificaciones y Docencia</a>
-        <a class="nav-anchor" href="#sec-perfil">05 · Perfil Humano y Contacto</a>
+        <a class="nav-anchor" href="#sec-proyectos">03 · Proyectos</a>
+        <a class="nav-anchor" href="#sec-trayectoria">04 · Trayectoria (1996–2026)</a>
+        <a class="nav-anchor" href="#sec-certificaciones">05 · Certificaciones y Docencia</a>
+        <a class="nav-anchor" href="#sec-perfil">06 · Perfil Humano y Contacto</a>
       </nav>
     </header>
+
+    <!-- SECCIÓN 01: HOME LAB -->
+    <section id="sec-homelab" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="data-label">01 · Infraestructura personal · Proxmox VE</span>
+        <h2 class="section-title">Home Lab · Arquitectura e infraestructura</h2>
+        <p class="prose">
+          Entorno propio de virtualización y ciberseguridad para desplegar servicios, automatizar tareas, monitorizar sistemas y validar configuraciones en condiciones reales. El esquema diferencia la LAN principal de una red privada aislada para máquinas de laboratorio.
+        </p>
+      </div>
+
+      <div class="panel lab-board">
+        <div class="lab-board-head">
+          <div>
+            <span class="lab-eyebrow">HOME LAB · NETWORK & COMPUTE MAP</span>
+            <h3 class="lab-board-title">Infraestructura lógica</h3>
+            <p class="lab-board-subtitle">Conectividad, virtualización, servicios y acceso remoto</p>
+          </div>
+          <span class="lab-live"><i></i> ENTORNO DOCUMENTADO</span>
+        </div>
+
+        <div class="lab-uplink" aria-label="Internet conectado al router principal">
+          <div class="lab-device"><strong>INTERNET</strong><small>Conectividad exterior</small></div>
+          <div class="lab-uplink-arrow" aria-hidden="true">→</div>
+          <div class="lab-device"><strong>ROUTER VODAFONE</strong><small>Sercomm H-500-s · 192.168.0.1</small></div>
+        </div>
+
+        <div class="lab-edge-row" aria-label="Servicios de acceso publicados">
+          <div class="lab-edge"><strong>HTTPS · TCP 443</strong><span>Nginx Proxy Manager · 192.168.0.100</span></div>
+          <div class="lab-edge"><strong>VPN · UDP 51820</strong><span>WireGuard · 192.168.0.254</span></div>
+        </div>
+
+        <div class="lab-lan-label">LAN PRINCIPAL · 192.168.0.0/24 · vmbr0</div>
+
+        <div class="lab-proxmox">
+          <div class="lab-host-head">
+            <div>
+              <div class="lab-host-name">PROXMOX VE · laboratorio</div>
+              <div class="lab-host-meta">Nodo de virtualización · 192.168.0.10 · Bridge vmbr0</div>
+            </div>
+            <span class="lab-host-chip">LXC + MÁQUINAS VIRTUALES</span>
+          </div>
+
+          <div class="lab-groups">
+            <section class="lab-group" aria-label="Perímetro y acceso remoto">
+              <h3>01 · Perímetro y acceso remoto</h3>
+              <div class="lab-services">
+                <div class="lab-service"><strong>Nginx Proxy Manager</strong><small>192.168.0.100 · Proxy inverso y certificados HTTPS</small></div>
+                <div class="lab-service"><strong>WireGuard VPN</strong><small>192.168.0.254 · Red VPN 10.50.0.0/24</small></div>
+                <div class="lab-service"><strong>Fail2Ban</strong><small>192.168.0.135 · Protección y control de accesos</small></div>
+              </div>
+            </section>
+
+            <section class="lab-group" aria-label="Ciberseguridad y auditoría">
+              <h3>02 · Seguridad y auditoría</h3>
+              <div class="lab-services">
+                <div class="lab-service"><strong>Wazuh SIEM</strong><small>192.168.0.21 · Eventos, agentes y detección</small></div>
+                <div class="lab-service"><strong>OpenVAS / Greenbone</strong><small>VM · 192.168.0.17 · Auditoría de vulnerabilidades</small></div>
+                <div class="lab-service"><strong>Kali Linux</strong><small>VM · 192.168.0.26 · Análisis y pruebas de seguridad</small></div>
+              </div>
+            </section>
+
+            <section class="lab-group" aria-label="Monitorización y operación">
+              <h3>03 · Monitorización y operación</h3>
+              <div class="lab-services">
+                <div class="lab-service"><strong>Zabbix + Grafana</strong><small>192.168.0.115 · Métricas, paneles y alertas</small></div>
+                <div class="lab-service"><strong>Uptime Kuma</strong><small>192.168.0.103 · Disponibilidad de servicios</small></div>
+                <div class="lab-service"><strong>Homarr</strong><small>192.168.0.104 · Panel de acceso centralizado</small></div>
+                <div class="lab-service"><strong>n8n</strong><small>Automatización de tareas y workflows</small><em>IP 192.168.0.109 documentada como prevista</em></div>
+              </div>
+            </section>
+
+            <section class="lab-group" aria-label="Datos, notificaciones y laboratorio">
+              <h3>04 · Datos, notificaciones y pruebas</h3>
+              <div class="lab-services">
+                <div class="lab-service"><strong>MariaDB</strong><small>192.168.0.75 · Bases de datos y prácticas SQL</small></div>
+                <div class="lab-service"><strong>ntfy</strong><small>192.168.0.112 · Notificaciones push y alertas</small></div>
+                <div class="lab-service"><strong>IA local</strong><small>Ollama + Open WebUI · Modelos e interfaz local</small></div>
+                <div class="lab-service"><strong>Tester</strong><small>Ubuntu LXC · k6, Locust, iperf3 y pruebas de carga</small></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="lab-private">
+          <div class="lab-private-head">
+            <div>
+              <h3>RED PRIVADA AISLADA · vmbr1</h3>
+              <p>Segmento independiente de la LAN doméstica, con salida a Internet controlada y acceso administrativo restringido.</p>
+            </div>
+            <span class="lab-host-chip">10.20.0.0/24</span>
+          </div>
+          <div class="lab-private-grid">
+            <div class="lab-private-node"><strong>Bridge privado Proxmox</strong><small>vmbr1 · 10.20.0.1/24 · sin puerto físico</small></div>
+            <div class="lab-private-node"><strong>GRUMETE · VM114</strong><small>Linux Mint XFCE · 10.20.0.119 por DHCP</small></div>
+            <div class="lab-private-node"><strong>Acceso autorizado</strong><small>Workstation 192.168.0.14 y clientes WireGuard 10.50.0.0/24</small></div>
+          </div>
+        </div>
+
+        <div class="lab-notes">
+          <span class="lab-note">LAN doméstica: 192.168.0.0/24</span>
+          <span class="lab-note">VPN: 10.50.0.0/24</span>
+          <span class="lab-note">Red privada: 10.20.0.0/24</span>
+          <span class="lab-note">Administración por LAN / VPN</span>
+        </div>
+        <p class="lab-footnote">
+          La red vmbr1 bloquea el acceso iniciado desde la LAN ordinaria y limita el tráfico de GRUMETE hacia otras redes privadas. La workstation autorizada y los clientes VPN disponen de rutas de administración. No se publica GRUMETE directamente en Internet. n8n figura con una IP prevista; la dirección de IA local se omite porque la documentación consultada contiene referencias distintas.
+        </p>
+      </div>
+    </section>
 
     <!-- SECCIÓN 02: MAPA DE COMPETENCIAS TÉCNICAS -->
     <section id="sec-competencias" class="section-block reveal-item">
