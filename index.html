@@ -786,6 +786,13 @@
     .lab-service-icon{font-size:17px;line-height:1.2}
     .lab-service strong{color:#f0fff5;font:600 .64rem var(--font-label);line-height:1.25;overflow-wrap:anywhere}
     .lab-service small{color:#b0d1bb;font:500 .59rem var(--font-label);line-height:1.25;overflow-wrap:anywhere}
+    .lab-service-detail{min-height:43px;display:flex;align-items:center;gap:12px;margin-top:9px;padding:8px 11px;border:1px solid rgba(85,233,154,.34);border-radius:7px;background:linear-gradient(110deg,rgba(8,66,38,.68),rgba(3,27,17,.78));box-shadow:inset 0 1px 0 rgba(255,255,255,.035);color:#d8f8e3}
+    .lab-detail-title{flex:none;color:#9beeb9;font:600 .61rem var(--font-label);letter-spacing:.07em}
+    .lab-detail-text{font:500 .72rem/1.4 var(--font-body);color:#e2f5e8}
+    .lab-service[tabindex],.lab-vm[tabindex]{cursor:pointer}
+    .lab-service:focus-visible,.lab-vm:focus-visible{outline:2px solid #8af0b2;outline-offset:2px}
+    .lab-service.is-active,.lab-vm.is-active{border-color:rgba(125,245,171,.9);box-shadow:0 0 0 1px rgba(85,233,154,.18),0 0 15px rgba(66,229,139,.12)}
+    @media(max-width:440px){.lab-service-detail{align-items:flex-start;flex-direction:column;gap:3px}.lab-detail-text{font-size:.68rem}}
     .lab-vms{display:grid;grid-template-columns:1fr;gap:6px}
     .lab-vm{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid rgba(145,208,169,.32);border-radius:7px;background:linear-gradient(145deg,rgba(8,38,24,.96),rgba(2,19,12,.96));text-align:center;padding:6px;transition:border-color .18s ease,transform .18s ease,background .18s ease}
     .lab-vm-icon{font-size:19px;line-height:1.1}
@@ -1086,37 +1093,41 @@
             <div class="lab-group">
               <h3>◉ &nbsp; CONTENEDORES LXC</h3>
               <div class="lab-services">
-                <div class="lab-service"><span class="lab-service-icon tech-logo-pair"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/zabbix.svg" alt="Zabbix" loading="lazy" decoding="async"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/grafana.svg" alt="Grafana" loading="lazy" decoding="async"></span><strong>CT 101</strong><small>Zabbix + Grafana<br>192.168.0.115</small></div>
-                <div class="lab-service"><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/apache.svg" alt="Apache" loading="lazy" decoding="async"></span><strong>CT 103</strong><small>Apache<br>192.168.0.112</small></div>
-                <div class="lab-service"><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/nginx-proxy-manager.svg" alt="Nginx Proxy Manager" loading="lazy" decoding="async"></span><strong>CT 104</strong><small>Nginx Proxy Manager<br>192.168.0.100</small></div>
-                <div class="lab-service"><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/fail2ban.svg" alt="Fail2Ban" loading="lazy" decoding="async"></span><strong>CT 105</strong><small>Fail2Ban UI<br>192.168.0.135</small></div>
-                <div class="lab-service"><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/wireguard.svg" alt="WireGuard" loading="lazy" decoding="async"></span><strong>CT 106</strong><small>WireGuard VPN<br>192.168.0.254</small></div>
-                <div class="lab-service"><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/uptime-kuma.svg" alt="Uptime Kuma" loading="lazy" decoding="async"></span><strong>CT 107</strong><small>Uptime Kuma<br>192.168.0.103</small></div>
-                <div class="lab-service"><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/homarr.svg" alt="Homarr" loading="lazy" decoding="async"></span><strong>CT 108</strong><small>Homarr<br>192.168.0.104</small></div>
-                <div class="lab-service"><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/n8n.svg" alt="n8n" loading="lazy" decoding="async"></span><strong>CT 109</strong><small>n8n<br>192.168.0.109</small></div>
+                <div class="lab-service" tabindex="0" data-description="Supervisa servidores y muestra métricas y gráficas."><span class="lab-service-icon tech-logo-pair"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/zabbix.svg" alt="Zabbix" loading="lazy" decoding="async"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/grafana.svg" alt="Grafana" loading="lazy" decoding="async"></span><strong>CT 101</strong><small>Zabbix + Grafana<br>192.168.0.115</small></div>
+                <div class="lab-service" tabindex="0" data-description="Sirve páginas y aplicaciones web."><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/apache.svg" alt="Apache" loading="lazy" decoding="async"></span><strong>CT 103</strong><small>Apache<br>192.168.0.112</small></div>
+                <div class="lab-service" tabindex="0" data-description="Publica servicios internos mediante proxy inverso y gestiona SSL."><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/nginx-proxy-manager.svg" alt="Nginx Proxy Manager" loading="lazy" decoding="async"></span><strong>CT 104</strong><small>Nginx Proxy Manager<br>192.168.0.100</small></div>
+                <div class="lab-service" tabindex="0" data-description="Bloquea IP que generan intentos de acceso sospechosos."><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/png/fail2ban.png" alt="Fail2Ban" loading="lazy" decoding="async"></span><strong>CT 105</strong><small>Fail2Ban UI<br>192.168.0.135</small></div>
+                <div class="lab-service" tabindex="0" data-description="Permite acceder a la red local mediante VPN cifrada."><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/wireguard.svg" alt="WireGuard" loading="lazy" decoding="async"></span><strong>CT 106</strong><small>WireGuard VPN<br>192.168.0.254</small></div>
+                <div class="lab-service" tabindex="0" data-description="Comprueba que los servicios estén disponibles."><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/uptime-kuma.svg" alt="Uptime Kuma" loading="lazy" decoding="async"></span><strong>CT 107</strong><small>Uptime Kuma<br>192.168.0.103</small></div>
+                <div class="lab-service" tabindex="0" data-description="Centraliza los accesos a servicios en un panel."><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/homarr.svg" alt="Homarr" loading="lazy" decoding="async"></span><strong>CT 108</strong><small>Homarr<br>192.168.0.104</small></div>
+                <div class="lab-service" tabindex="0" data-description="Automatiza tareas e integra aplicaciones mediante flujos."><span class="lab-service-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/n8n.svg" alt="n8n" loading="lazy" decoding="async"></span><strong>CT 109</strong><small>n8n<br>192.168.0.109</small></div>
               </div>
             </div>
 
             <div class="lab-group">
               <h3>▣ &nbsp; MÁQUINAS VIRTUALES (VM)</h3>
               <div class="lab-vms">
-                <div class="lab-vm"><span class="lab-vm-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/openvas.svg" alt="OpenVAS" loading="lazy" decoding="async"></span><strong>OpenVAS</strong><small>192.168.0.17</small></div>
-                <div class="lab-vm"><span class="lab-vm-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/wazuh.svg" alt="Wazuh" loading="lazy" decoding="async"></span><strong>Wazuh</strong><small>192.168.0.21</small></div>
-                <div class="lab-vm"><span class="lab-vm-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/kali-linux.svg" alt="Kali Linux" loading="lazy" decoding="async"></span><strong>Kali Linux</strong><small>192.168.0.26</small></div>
+                <div class="lab-vm" tabindex="0" data-description="Analiza equipos y detecta vulnerabilidades."><span class="lab-vm-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/openvas.svg" alt="OpenVAS" loading="lazy" decoding="async"></span><strong>OpenVAS</strong><small>192.168.0.17</small></div>
+                <div class="lab-vm" tabindex="0" data-description="Centraliza eventos, registros y alertas de seguridad."><span class="lab-vm-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/wazuh.svg" alt="Wazuh" loading="lazy" decoding="async"></span><strong>Wazuh</strong><small>192.168.0.21</small></div>
+                <div class="lab-vm" tabindex="0" data-description="Entorno de herramientas para auditorías y pruebas de seguridad."><span class="lab-vm-icon"><img class="tech-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/kali-linux.svg" alt="Kali Linux" loading="lazy" decoding="async"></span><strong>Kali Linux</strong><small>192.168.0.26</small></div>
               </div>
             </div>
+          </div>
+          <div class="lab-service-detail" aria-live="polite">
+            <span class="lab-detail-title">DETALLE DEL SERVICIO</span>
+            <span class="lab-detail-text">Pasa el ratón por un servicio para ver qué función realiza.</span>
           </div>
         </div>
 
         <div class="lab-notes">
           <div class="lab-note"><img class="tech-logo tech-logo-note" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/zabbix.svg" alt="Zabbix" loading="lazy" decoding="async"><span><strong>Zabbix</strong><br>Monitorización y gráficas</span></div>
           <div class="lab-note"><img class="tech-logo tech-logo-note" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/wazuh.svg" alt="Wazuh" loading="lazy" decoding="async"><span><strong>Wazuh</strong><br>SIEM y detección de amenazas</span></div>
-          <div class="lab-note"><img class="tech-logo tech-logo-note" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/fail2ban.svg" alt="Fail2Ban" loading="lazy" decoding="async"><span><strong>Fail2Ban</strong><br>Protección de accesos</span></div>
+          <div class="lab-note"><img class="tech-logo tech-logo-note" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/png/fail2ban.png" alt="Fail2Ban" loading="lazy" decoding="async"><span><strong>Fail2Ban</strong><br>Protección de accesos</span></div>
           <div class="lab-note"><img class="tech-logo tech-logo-note" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/wireguard.svg" alt="WireGuard" loading="lazy" decoding="async"><span><strong>WireGuard</strong><br>Acceso remoto seguro</span></div>
         </div>
 
         <div class="lab-legend" aria-label="Servicios desplegados">
-          <span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/proxmox.svg" alt="Proxmox VE" loading="lazy" decoding="async"> Proxmox VE</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/zabbix.svg" alt="Zabbix" loading="lazy" decoding="async"> Zabbix</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/grafana.svg" alt="Grafana" loading="lazy" decoding="async"> Grafana</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/apache.svg" alt="Apache" loading="lazy" decoding="async"> Apache</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/nginx-proxy-manager.svg" alt="Nginx Proxy Manager" loading="lazy" decoding="async"> Nginx</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/wireguard.svg" alt="WireGuard" loading="lazy" decoding="async"> WireGuard</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/fail2ban.svg" alt="Fail2Ban" loading="lazy" decoding="async"> Fail2Ban</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/uptime-kuma.svg" alt="Uptime Kuma" loading="lazy" decoding="async"> Uptime Kuma</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/homarr.svg" alt="Homarr" loading="lazy" decoding="async"> Homarr</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/n8n.svg" alt="n8n" loading="lazy" decoding="async"> n8n</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/openvas.svg" alt="OpenVAS" loading="lazy" decoding="async"> OpenVAS</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/wazuh.svg" alt="Wazuh" loading="lazy" decoding="async"> Wazuh</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/kali-linux.svg" alt="Kali Linux" loading="lazy" decoding="async"> Kali</span>
+          <span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/proxmox.svg" alt="Proxmox VE" loading="lazy" decoding="async"> Proxmox VE</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/zabbix.svg" alt="Zabbix" loading="lazy" decoding="async"> Zabbix</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/grafana.svg" alt="Grafana" loading="lazy" decoding="async"> Grafana</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/apache.svg" alt="Apache" loading="lazy" decoding="async"> Apache</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/nginx-proxy-manager.svg" alt="Nginx Proxy Manager" loading="lazy" decoding="async"> Nginx</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/wireguard.svg" alt="WireGuard" loading="lazy" decoding="async"> WireGuard</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/png/fail2ban.png" alt="Fail2Ban" loading="lazy" decoding="async"> Fail2Ban</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/uptime-kuma.svg" alt="Uptime Kuma" loading="lazy" decoding="async"> Uptime Kuma</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/homarr.svg" alt="Homarr" loading="lazy" decoding="async"> Homarr</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/n8n.svg" alt="n8n" loading="lazy" decoding="async"> n8n</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/openvas.svg" alt="OpenVAS" loading="lazy" decoding="async"> OpenVAS</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/wazuh.svg" alt="Wazuh" loading="lazy" decoding="async"> Wazuh</span><span><img class="tech-logo tech-logo-legend" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/kali-linux.svg" alt="Kali Linux" loading="lazy" decoding="async"> Kali</span>
         </div>
         <div class="lab-footer">Aprender · Experimentar · Construir</div>
       </div>
@@ -2153,5 +2164,27 @@
       initKeyboardSvgHandlers();
     });
   </script>
+
+    <script>
+      (() => {
+        const board = document.querySelector('.lab-board');
+        if (!board) return;
+        const detail = board.querySelector('.lab-detail-text');
+        const cards = board.querySelectorAll('.lab-service[data-description], .lab-vm[data-description]');
+        const showDetail = (card) => {
+          cards.forEach(item => item.classList.toggle('is-active', item === card));
+          detail.textContent = card.dataset.description;
+        };
+        cards.forEach(card => {
+          card.addEventListener('mouseenter', () => showDetail(card));
+          card.addEventListener('focus', () => showDetail(card));
+          card.addEventListener('click', () => showDetail(card));
+        });
+        board.addEventListener('mouseleave', () => {
+          cards.forEach(item => item.classList.remove('is-active'));
+          detail.textContent = 'Pasa el ratón por un servicio para ver qué función realiza.';
+        });
+      })();
+    </script>
 </body>
 </html>
