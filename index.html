@@ -1276,7 +1276,7 @@
           <div class="career-card-top"><span class="career-date">JUNIO 2026</span><span class="career-type">SISTEMAS · SEGURIDAD</span></div>
           <h3>Administrador de Sistemas</h3><p class="career-company">Artero Sistemas</p>
           <ul><li>Administración de servidores remotos Windows Server y Linux.</li><li>Implantación de VPN con WireGuard y monitorización con Zabbix.</li><li>SIEM con Wazuh, análisis de incidencias e informes de vulnerabilidades.</li><li>Auditorías y mitigación con OpenVAS; despliegue de n8n.</li></ul>
-          <div class="career-tags"><span>Windows / Linux</span><span>WireGuard</span><span>Zabbix</span><span>Wazuh</span><span>OpenVAS</span><span>n8n</span></div>
+          <div class="career-tags"><span>Windows</span><span>Linux</span><span>WireGuard</span><span>Zabbix</span><span>Wazuh</span><span>OpenVAS</span><span>n8n</span></div>
         </article>
 
         <article class="career-card">
@@ -2190,32 +2190,41 @@
     </script>
 
     <script>
-      // Asocia cada tecnología mencionada en la experiencia con su logotipo de marca.
+      // Iconografía: Simple Icons para marcas y Lucide para conceptos técnicos.
       (() => {
-        const logos = {
-          'Windows':'microsoftwindows','Linux':'linux','WireGuard':'wireguard','Zabbix':'zabbix','Wazuh':'wazuh','OpenVAS':'greenbone','n8n':'n8n',
-          'Moodle':'moodle','Jira':'jira','Microsoft 365':'microsoft365','Veeam':'veeam','Hyper-V':'microsoft','VMware':'vmware','Proxmox':'proxmox',
-          'UniFi':'ubiquiti','Zendesk':'zendesk','3CX':'3cx','Active Directory':'microsoft','Office 365':'microsoft365','Citrix':'citrix','SAP':'sap'
+        const icons = {
+          'Windows':['simple','microsoft'],'Linux':['simple','linux'],'WireGuard':['simple','wireguard'],
+          'Zabbix':['simple','zabbix'],'Wazuh':['simple','wazuh'],'OpenVAS':['simple','greenbone'],'n8n':['simple','n8n'],
+          'Moodle':['simple','moodle'],'Soporte remoto':['lucide','headset'],'Formación digital':['lucide','graduation-cap'],
+          'Jira':['simple','jira'],'Microsoft 365':['simple','microsoft365'],'Veeam':['simple','veeam'],
+          'Hyper-V':['simple','microsoft'],'VMware':['simple','vmware'],'Proxmox':['simple','proxmox'],
+          'CCTV':['lucide','cctv'],'UniFi':['simple','ubiquiti'],'Fibra':['lucide','network'],'Zendesk':['simple','zendesk'],'3CX':['simple','3cx'],
+          'Active Directory':['simple','microsoft'],'Office 365':['simple','microsoft365'],'Citrix':['simple','citrix'],'SAP':['simple','sap'],'Service Desk':['lucide','ticket-check'],
+          'Trabajo técnico':['lucide','wrench'],'Prevención':['lucide','shield-check'],'Trabajo en equipo':['lucide','users'],
+          'Redes':['lucide','network'],'Firewalls':['lucide','shield-check'],'Automatización':['lucide','workflow'],
+          'Montaje de equipos':['lucide','monitor'],'Racks':['lucide','server'],'Tutorización':['lucide','graduation-cap'],
+          'Hardware':['lucide','cpu'],'Seguridad':['lucide','shield-check'],'Atención al usuario':['lucide','headset'],
+          'I+D':['lucide','flask-conical'],'Autenticación':['lucide','fingerprint'],'Monitorización':['lucide','activity'],
+          'Virtualización':['lucide','layers'],'Control de acceso':['lucide','key-round'],
+          'Configuración':['lucide','settings'],'Reparación':['lucide','wrench']
         };
         document.querySelectorAll('.career-tags span').forEach(tag => {
           if (tag.querySelector('img')) return;
           const label = tag.textContent.trim();
-          const names = label === 'Windows / Linux' ? ['Windows','Linux'] : [label];
-          const known = names.filter(name => logos[name]);
-          if (!known.length) return;
-          const text = document.createTextNode(label);
-          tag.textContent = '';
-          known.forEach(name => {
-            const img = document.createElement('img');
-            img.className = 'career-tech-icon';
-            img.src = 'https://cdn.simpleicons.org/' + logos[name];
-            img.alt = name;
-            img.loading = 'lazy';
-            img.onerror = () => img.remove();
-            tag.appendChild(img);
-          });
-          tag.appendChild(text);
-          tag.title = 'Tecnología: ' + label;
+          const item = icons[label];
+          if (!item) return;
+          const [provider,slug] = item;
+          const img = document.createElement('img');
+          img.className = 'career-tech-icon';
+          img.alt = '';
+          img.setAttribute('aria-hidden','true');
+          img.loading = 'lazy';
+          img.src = provider === 'simple'
+            ? 'https://cdn.simpleicons.org/' + slug
+            : 'https://cdn.jsdelivr.net/npm/lucide-static@0.468.0/icons/' + slug + '.svg';
+          img.onerror = () => { img.remove(); tag.classList.add('career-icon-fallback'); };
+          tag.prepend(img);
+          tag.title = label;
         });
       })();
     </script>
