@@ -547,8 +547,8 @@
     .language-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-md)}
     .language-card{position:relative;display:grid;align-content:start;gap:.7rem;min-width:0;padding:1.25rem;border:1px solid var(--outline);border-radius:var(--rounded-lg);background:var(--panel-gradient);box-shadow:0 8px 24px #0002;transition:transform .2s ease,border-color .2s ease}
     .language-card:hover{transform:translateY(-4px);border-color:var(--primary)}
-    .language-card-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-    .language-art{width:100%;height:auto;aspect-ratio:16/10;overflow:hidden;border-radius:var(--rounded);background:var(--surface-container);border:1px solid var(--outline-variant)}
+    .language-card-top{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-items:start;gap:.7rem;width:100%}
+    .language-art{display:block;width:100%;height:auto;aspect-ratio:16/10;overflow:hidden;border-radius:var(--rounded);background:var(--surface-container);border:1px solid var(--outline-variant)}
     .language-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
     .language-spanish .language-photo{object-position:center 42%}
     .language-english .language-photo{object-position:center 48%}
@@ -1577,7 +1577,6 @@
               <div class="language-art"><img class="language-photo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/01_Paella_Valenciana_original.jpg/960px-01_Paella_Valenciana_original.jpg" alt="Paella valenciana tradicional con arroz, pollo y judías verdes" loading="lazy" decoding="async"></div>
               <span class="language-level">Comprensió alta · Expressió col·loquial</span>
             </div>
-            <small class="language-image-credit">Foto: Jan Harenburg · CC BY-SA 4.0</small>
             <h3>Valencià</h3>
             <p>La convivència en aquestes terres i la proximitat amb la seua gent m’han permés comprendre perfectament el valencià i mantindre converses amb expressions col·loquials. Em falta només una última empenta per parlar-lo amb més soltesa i freqüència.</p>
           </article>
