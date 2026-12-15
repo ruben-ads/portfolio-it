@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Auditoría de vulnerabilidades · Greenbone / OpenVAS</title>
+<style>
+:root{--bg:#061222;--panel:#0b1d32;--panel2:#102943;--line:#1d4664;--blue:#21b9f3;--cyan:#68dcff;--green:#a6f36b;--text:#eef7ff;--muted:#a9bfd1;--shadow:0 18px 55px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#12365a 0,transparent 36%),radial-gradient(ellipse at 90% 30%,#0b3040 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:var(--cyan)}.wrap{max-width:1180px;margin:auto;padding:34px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--green);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.tag{border:1px solid #2c5b78;border-radius:999px;padding:7px 12px;color:var(--cyan);font-size:.78rem}
+.hero{position:relative;overflow:hidden;padding:clamp(28px,6vw,66px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(125deg,#0d2944ed,#07182aee);box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #21b9f344;border-radius:50%;right:-95px;top:-130px;box-shadow:0 0 0 32px #21b9f311,0 0 0 68px #21b9f30b}
+h1{font-size:clamp(2.2rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.055em;max-width:800px;margin:12px 0 18px}h1 span{color:var(--blue)}.lead{max-width:720px;color:var(--muted);font-size:1.08rem}.hero-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.pill{padding:8px 13px;border-radius:8px;background:#102e48;border:1px solid #24516e;color:#c9e8f7;font-size:.82rem}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:22px}.panel{grid-column:span 6;position:relative;padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#0c2137,#08192b);box-shadow:var(--shadow);overflow:hidden}.panel.wide{grid-column:span 12}.num{font-size:.72rem;letter-spacing:.16em;color:var(--green);font-weight:900}.panel h2{font-size:1.35rem;margin:5px 0 12px;letter-spacing:-.02em}.muted{color:var(--muted)}.mini{font-size:.85rem;color:var(--muted)}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.chip{font-size:.77rem;padding:6px 10px;border-radius:7px;background:#102d45;border:1px solid #214c69;color:#c8edff}.architecture{display:grid;grid-template-columns:1fr 42px 1fr 42px 1fr;align-items:center;gap:8px;margin:22px 0}.node{min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;border:1px solid #286287;border-radius:14px;background:linear-gradient(160deg,#123653,#0b2035)}.node strong{color:var(--cyan)}.node small{color:var(--muted);margin-top:5px}.arrow{color:var(--green);font-size:1.6rem;text-align:center}.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.stack div{padding:12px;border:1px solid #214965;background:#0a1b2e;border-radius:10px;text-align:center;font-size:.82rem}.stack b{display:block;color:var(--cyan);font-size:.88rem}.scanlist{display:grid;gap:10px;margin-top:15px}.scan{display:flex;align-items:flex-start;gap:12px;padding:13px;border-radius:12px;background:#0a1c30;border:1px solid #1e405b}.icon{flex:0 0 34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#123d56;color:var(--green);font-weight:900}.scan b{display:block}.scan small{color:var(--muted)}.code{padding:15px;border-radius:12px;background:#04101e;border:1px solid #1d4058;color:#a6e8ff;font: .84rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:auto}.result{display:flex;gap:12px;align-items:center;padding:15px;border:1px solid #527d3d;background:#132b24;border-radius:13px;margin-top:15px}.result strong{color:var(--green)}.quote{font-size:1.16rem;font-weight:750;line-height:1.4;color:#e9faff}.footer{margin-top:24px;padding:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.back{display:inline-flex;margin-top:18px;text-decoration:none;border:1px solid #2b5874;padding:9px 13px;border-radius:9px;color:var(--cyan)}@media(max-width:760px){.panel,.panel.wide{grid-column:span 12}.architecture{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.stack{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}}@media print{body{background:#061222}.panel,.hero{break-inside:avoid;box-shadow:none}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <div class="top"><div class="eyebrow">Portfolio · laboratorio de ciberseguridad</div><div class="tag">PROYECTO PERSONAL · ENTORNO CONTROLADO</div></div>
+ <header class="hero">
+  <div class="eyebrow">01 / Vulnerability assessment</div>
+  <h1>Greenbone Community Edition <span>(OpenVAS)</span></h1>
+  <p class="lead">Auditoría práctica de vulnerabilidades en un laboratorio virtualizado. Un recorrido desde el despliegue del escáner hasta la revisión de hallazgos, la aplicación de medidas y la comprobación posterior.</p>
+  <div class="hero-foot"><span class="pill">Proxmox VE</span><span class="pill">Ubuntu Server 24.04 LTS</span><span class="pill">Docker</span><span class="pill">Windows 11</span><span class="pill">Nginx Reverse Proxy</span></div>
+ </header>
+ <section class="grid">
+  <article class="panel wide">
+   <div class="num">02 / ARQUITECTURA DEL LABORATORIO</div><h2>Un entorno aislado para analizar y aprender</h2>
+   <p class="muted">La infraestructura se apoya en Proxmox. OpenVAS se ejecuta en una máquina virtual Ubuntu Server mediante contenedores Docker; desde ese entorno se realizan análisis sobre los objetivos definidos.</p>
+   <div class="architecture">
+    <div class="node"><strong>Proxmox VE</strong><small>Servidor de virtualización</small></div><div class="arrow">›</div>
+    <div class="node"><strong>Ubuntu Server</strong><small>24.04 LTS · Docker</small></div><div class="arrow">›</div>
+    <div class="node"><strong>Greenbone / OpenVAS</strong><small>Gestión y escaneo</small></div>
+   </div>
+   <div class="stack"><div><b>GVMD</b>Gestión de vulnerabilidades</div><div><b>GSAD</b>Interfaz web</div><div><b>OSP / OpenVAS</b>Motor de escaneo</div><div><b>PG-GVM</b>Base de datos</div><div><b>Redis</b>Servicio auxiliar</div><div><b>Nginx</b>Componente web</div></div>
+   <div class="mini" style="margin-top:12px">Objetivos de las pruebas: equipo Windows 11 y configuración de Nginx Reverse Proxy.</div>
+  </article>
+  <article class="panel">
+   <div class="num">03 / TECNOLOGÍAS</div><h2>Stack utilizado</h2><p class="muted">Componentes y versiones indicados en la publicación del proyecto.</p>
+   <div class="scanlist">
+    <div class="scan"><div class="icon">P</div><div><b>Proxmox VE</b><small>Hipervisor del laboratorio</small></div></div>
+    <div class="scan"><div class="icon">U</div><div><b>Ubuntu Server 24.04 LTS</b><small>Sistema anfitrión de OpenVAS</small></div></div>
+    <div class="scan"><div class="icon">D</div><div><b>Docker Engine 29.9.2</b><small>Contenedores</small></div></div>
+    <div class="scan"><div class="icon">G</div><div><b>Docker Compose v5.6.1</b><small>Despliegue del conjunto</small></div></div>
+    <div class="scan"><div class="icon">GV</div><div><b>GVMD 26.43.0</b><small>Greenbone Vulnerability Manager</small></div></div>
+   </div>
+  </article>
+  <article class="panel">
+   <div class="num">04 / ESCANEOS REALIZADOS</div><h2>Del hallazgo a la reducción de exposición</h2>
+   <div class="scanlist">
+    <div class="scan"><div class="icon">01</div><div><b>Windows 11</b><small>Identificación del sistema operativo y análisis de vulnerabilidades del equipo objetivo.</small></div></div>
+    <div class="scan"><div class="icon">02</div><div><b>Nginx Reverse Proxy</b><small>Revisión de la configuración y de los métodos HTTP permitidos.</small></div></div>
+   </div>
+   <p class="muted" style="margin-top:17px">En la configuración de Nginx se restringieron métodos HTTP que no eran necesarios para el servicio.</p>
+   <div class="code"># Métodos HTTP no necesarios<br>PUT  → restringido<br>DELETE → restringido</div>
+   <div class="result"><span style="font-size:1.5rem">✓</span><div><strong>Menor superficie de ataque</strong><div class="mini">Aplicación de medidas y verificación posterior.</div></div></div>
+  </article>
+  <article class="panel wide">
+   <div class="num">05 / METODOLOGÍA</div><h2>Un ciclo de auditoría, no solo un informe</h2>
+   <div class="grid" style="margin-top:14px">
+    <div class="panel" style="grid-column:span 3;padding:16px"><div class="num">01</div><b>Preparar</b><div class="mini">Desplegar el entorno y definir los objetivos.</div></div>
+    <div class="panel" style="grid-column:span 3;padding:16px"><div class="num">02</div><b>Analizar</b><div class="mini">Ejecutar escaneos y revisar los resultados.</div></div>
+    <div class="panel" style="grid-column:span 3;padding:16px"><div class="num">03</div><b>Mitigar</b><div class="mini">Aplicar ajustes sobre la configuración revisada.</div></div>
+    <div class="panel" style="grid-column:span 3;padding:16px"><div class="num">04</div><b>Verificar</b><div class="mini">Comprobar los cambios realizados.</div></div>
+   </div>
+   <p class="quote" style="margin:22px 0 4px">“No quedarse en detectar vulnerabilidades: entenderlas, reducir el riesgo y comprobar el resultado.”</p>
+  </article>
+  <article class="panel wide">
+   <div class="num">06 / APRENDIZAJE</div><h2>Seguir aprendiendo, con pruebas reales</h2>
+   <p class="muted">Esta práctica supuso una primera experiencia con Greenbone / OpenVAS en un entorno controlado. Permitió trabajar el proceso de análisis, revisar la configuración de servicios y aplicar medidas concretas de endurecimiento.</p>
+   <div class="hero-foot"><span class="pill">Auditoría técnica</span><span class="pill">Gestión de vulnerabilidades</span><span class="pill">Hardening</span><span class="pill">Nginx</span><span class="pill">Laboratorio Proxmox</span></div>
+  </article>
+ </section>
+ <footer class="footer"><span>Ficha técnica · Greenbone Community Edition / OpenVAS</span><span>Portfolio IT · Laboratorio personal</span></footer>
+ <a class="back" href="../">← Volver al portfolio</a>
+</main>
+</body></html>
