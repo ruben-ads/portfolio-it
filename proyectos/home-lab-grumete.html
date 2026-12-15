@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Arquitectura del Home Lab Proxmox con red privada aislada para GRUMETE, acceso administrativo desde workstation y WireGuard.">
+<title>Home Lab · Arquitectura de red y GRUMETE</title>
+<style>
+:root{color-scheme:dark;--bg:#06111d;--panel:#0b1c2b;--panel2:#10263a;--line:#24465d;--cyan:#39c6f4;--green:#a8ef68;--violet:#b69cff;--amber:#ffc66d;--red:#ff8b8b;--text:#eef7ff;--muted:#a8bdcc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#12304a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+main{max-width:1440px;margin:auto;padding:28px clamp(14px,3vw,42px) 42px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:16px;color:var(--muted);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.kicker{color:var(--green);font-weight:800}h1{font-size:clamp(2.2rem,6vw,4.7rem);line-height:.96;letter-spacing:-.06em;margin:28px 0 12px}h1 span{color:var(--cyan)}.intro{max-width:850px;color:var(--muted);font-size:1.02rem;margin:0 0 24px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}.pill{border:1px solid var(--line);background:#0b1d2c;border-radius:999px;padding:6px 11px;color:var(--muted);font-size:.78rem}.pill b{color:var(--text)}
+.diagram{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(13,32,49,.97),rgba(6,18,30,.97));padding:clamp(8px,2vw,20px);overflow:hidden;box-shadow:0 20px 60px #0005}
+svg{display:block;width:100%;height:auto;min-width:780px}.scroll{overflow-x:auto;overscroll-behavior-x:contain}
+svg text{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;fill:var(--text)}.small{font-size:13px;fill:var(--muted)}.label{font-size:15px;font-weight:800}.ip{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#d9f3ff}.tiny{font-size:11px;fill:var(--muted)}.node{fill:#0d2437;stroke:#31546c;stroke-width:1.5}.node-cyan{fill:#0c293b;stroke:var(--cyan);stroke-width:2}.node-green{fill:#142a21;stroke:var(--green);stroke-width:2}.node-violet{fill:#211d38;stroke:var(--violet);stroke-width:2}.node-amber{fill:#302719;stroke:var(--amber);stroke-width:2}.zone{fill:#0a1a29;stroke:#34536a;stroke-width:1.5;stroke-dasharray:7 6}.zone-private{fill:#0b211d;stroke:var(--green);stroke-width:2;stroke-dasharray:8 6}.line{fill:none;stroke:#7d9bb0;stroke-width:2.2}.line-cyan{fill:none;stroke:var(--cyan);stroke-width:2.6}.line-green{fill:none;stroke:var(--green);stroke-width:2.6}.line-violet{fill:none;stroke:var(--violet);stroke-width:2.6}.line-red{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:7 6}.line-dash{stroke-dasharray:7 6}.section{margin-top:28px}.section h2{font-size:.8rem;letter-spacing:.16em;color:var(--green);margin:0 0 12px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}.card h3{margin:0 0 7px;font-size:1rem}.card p{margin:0;color:var(--muted);font-size:.88rem}.card .tag{display:inline-block;font: .75rem ui-monospace,Consolas,monospace;color:var(--cyan);margin-top:10px}.policy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:11px}.symbol{font-size:1.15rem;line-height:1.3}.rule b{display:block;margin-bottom:3px}.rule span{color:var(--muted);font-size:.86rem}.allow{border-left:3px solid var(--green)}.deny{border-left:3px solid var(--red)}.note{border:1px solid #6d5937;background:#241e13;color:#e8d5ad;border-radius:12px;padding:14px 16px;font-size:.86rem;margin-top:18px}.legend{display:flex;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:.78rem;margin-top:14px}.legend i{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:6px;border-radius:4px}footer{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:30px;padding-top:16px;color:var(--muted);font-size:.76rem}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.policy{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
+</style>
+</head>
+<body><main>
+<header><span class="kicker">Infraestructura · Virtualización · Segmentación</span><span>Home Lab / Proxmox</span></header>
+<h1>HOME <span>LAB</span></h1>
+<p class="intro">Arquitectura de red del laboratorio con GRUMETE incorporado como máquina virtual aislada. El esquema diferencia la LAN principal, la red privada de laboratorio y los caminos de administración autorizados.</p>
+<div class="pills">
+ <span class="pill"><b>Proxmox</b> · 192.168.0.10</span>
+ <span class="pill"><b>LAN</b> · 192.168.0.0/24</span>
+ <span class="pill"><b>Red privada</b> · 10.20.0.0/24</span>
+ <span class="pill"><b>VPN</b> · 10.50.0.0/24</span>
+</div>
+<section class="diagram" aria-label="Diagrama de arquitectura de red del Home Lab">
+<div class="scroll">
+<svg viewBox="0 0 1200 1260" role="img" aria-labelledby="svgtitle svgdesc">
+<title id="svgtitle">Arquitectura Home Lab con GRUMETE aislado</title>
+<desc id="svgdesc">Internet conecta al router Vodafone. El router conecta con la LAN principal y el host Proxmox. Proxmox tiene vmbr0 en la LAN y vmbr1 en la red privada 10.20.0.0/24, donde reside GRUMETE. La workstation y WireGuard tienen acceso administrativo permitido a esa red; el resto de la LAN y las redes privadas están bloqueadas.</desc>
+<defs>
+ <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#7d9bb0"/></marker>
+ <marker id="arrC" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#39c6f4"/></marker>
+ <marker id="arrG" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#a8ef68"/></marker>
+ <marker id="arrV" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#b69cff"/></marker>
+</defs>
+<!-- Internet and router -->
+<rect x="430" y="24" width="340" height="62" rx="14" class="node-cyan"/>
+<text x="600" y="50" text-anchor="middle" class="label">INTERNET</text><text x="600" y="70" text-anchor="middle" class="small">Acceso externo</text>
+<path d="M600 86 V122" class="line-cyan" marker-end="url(#arrC)"/>
+<rect x="365" y="126" width="470" height="105" rx="14" class="node"/>
+<text x="600" y="155" text-anchor="middle" class="label">ROUTER VODAFONE · SERCOMM H-500-s</text>
+<text x="600" y="180" text-anchor="middle" class="ip">192.168.0.1 · LAN 192.168.0.0/24</text>
+<text x="600" y="204" text-anchor="middle" class="small">NAT / redirección de puertos</text>
+<rect x="55" y="145" width="245" height="85" rx="12" class="node-amber"/>
+<text x="177" y="174" text-anchor="middle" class="label">ENTRADA HTTPS</text><text x="177" y="197" text-anchor="middle" class="ip">TCP 443 → 192.168.0.100</text><text x="177" y="216" text-anchor="middle" class="tiny">Nginx Proxy Manager</text>
+<path d="M365 178 H300" class="line-cyan" marker-end="url(#arrC)"/>
+<rect x="900" y="145" width="245" height="85" rx="12" class="node-violet"/>
+<text x="1022" y="174" text-anchor="middle" class="label">ENTRADA VPN</text><text x="1022" y="197" text-anchor="middle" class="ip">UDP 51820 → 192.168.0.254</text><text x="1022" y="216" text-anchor="middle" class="tiny">WireGuard · CT106</text>
+<path d="M835 178 H900" class="line-violet" marker-end="url(#arrV)"/>
+<!-- LAN boundary -->
+<path d="M600 231 V270" class="line" marker-end="url(#arr)"/>
+<rect x="40" y="275" width="1120" height="925" rx="18" class="zone"/>
+<text x="65" y="309" class="label">LAN PRINCIPAL · 192.168.0.0/24</text>
+<text x="65" y="332" class="small">Red de servicios y administración del Home Lab</text>
+<!-- workstation -->
+<rect x="75" y="370" width="270" height="110" rx="13" class="node-green"/>
+<text x="210" y="400" text-anchor="middle" class="label">WORKSTATION</text>
+<text x="210" y="425" text-anchor="middle" class="ip">192.168.0.14</text>
+<text x="210" y="449" text-anchor="middle" class="small">Windows 11 / Kali · equipo autorizado</text>
+<!-- Proxmox host -->
+<rect x="390" y="365" width="420" height="122" rx="14" class="node-cyan"/>
+<text x="600" y="395" text-anchor="middle" class="label">SERVIDOR PROXMOX · laboratorio</text>
+<text x="600" y="421" text-anchor="middle" class="ip">192.168.0.10 · vmbr0</text>
+<text x="600" y="447" text-anchor="middle" class="small">Host bare metal · hipervisor</text>
+<text x="600" y="468" text-anchor="middle" class="tiny">vmbr0 = bridge LAN · vmbr1 = bridge privado sin puerto físico</text>
+<path d="M600 487 V520" class="line-cyan" marker-end="url(#arrC)"/>
+<!-- service containers row -->
+<rect x="75" y="525" width="720" height="205" rx="14" class="node"/>
+<text x="95" y="555" class="label">SERVICIOS Y SISTEMAS EN LA LAN</text>
+<g>
+<rect x="95" y="575" width="210" height="58" rx="9" fill="#102a3c" stroke="#39c6f4"/><text x="200" y="598" text-anchor="middle" class="label">NPM</text><text x="200" y="618" text-anchor="middle" class="ip">192.168.0.100</text>
+<rect x="325" y="575" width="210" height="58" rx="9" fill="#102a3c" stroke="#b69cff"/><text x="430" y="598" text-anchor="middle" class="label">WIREGUARD · CT106</text><text x="430" y="618" text-anchor="middle" class="ip">192.168.0.254</text>
+<rect x="555" y="575" width="215" height="58" rx="9" fill="#102a3c" stroke="#39c6f4"/><text x="662" y="598" text-anchor="middle" class="label">IA · UBUNTU</text><text x="662" y="618" text-anchor="middle" class="ip">192.168.0.25</text>
+<rect x="95" y="650" width="210" height="58" rx="9" fill="#102a3c" stroke="#39c6f4"/><text x="200" y="673" text-anchor="middle" class="label">WAZUH</text><text x="200" y="693" text-anchor="middle" class="ip">192.168.0.21</text>
+<rect x="325" y="650" width="210" height="58" rx="9" fill="#102a3c" stroke="#39c6f4"/><text x="430" y="673" text-anchor="middle" class="label">OPENVAS · VM</text><text x="430" y="693" text-anchor="middle" class="ip">192.168.0.17</text>
+<rect x="555" y="650" width="215" height="58" rx="9" fill="#102a3c" stroke="#39c6f4"/><text x="662" y="673" text-anchor="middle" class="label">ZABBIX + GRAFANA</text><text x="662" y="693" text-anchor="middle" class="ip">192.168.0.115</text>
+</g>
+<!-- WireGuard VPN bubble -->
+<rect x="850" y="525" width="270" height="205" rx="14" class="node-violet"/>
+<text x="985" y="555" text-anchor="middle" class="label">CLIENTES WIREGUARD</text>
+<text x="985" y="582" text-anchor="middle" class="ip">10.50.0.0/24</text>
+<text x="985" y="612" text-anchor="middle" class="small">Servidor VPN</text><text x="985" y="633" text-anchor="middle" class="ip">10.50.0.1</text>
+<text x="985" y="665" text-anchor="middle" class="small">Ruta a 10.20.0.0/24</text>
+<text x="985" y="688" text-anchor="middle" class="tiny">Acceso autorizado a GRUMETE</text>
+<path d="M850 630 H795" class="line-violet line-dash" marker-end="url(#arrV)"/>
+<!-- Private zone within proxmox -->
+<rect x="75" y="775" width="1045" height="385" rx="16" class="zone-private"/>
+<text x="100" y="812" class="label" style="fill:#a8ef68">SEGMENTO PRIVADO · vmbr1</text>
+<text x="100" y="837" class="ip">10.20.0.0/24 · Gateway 10.20.0.1 (Proxmox)</text>
+<text x="100" y="860" class="small">Bridge virtual sin interfaz física · DHCP dnsmasq · NAT de salida a Internet</text>
+<rect x="390" y="890" width="410" height="150" rx="15" class="node-green"/>
+<text x="595" y="923" text-anchor="middle" class="label" style="font-size:21px">GRUMETE · VM114</text>
+<text x="595" y="951" text-anchor="middle" class="ip" style="font-size:16px">10.20.0.119 · DHCP</text>
+<text x="595" y="978" text-anchor="middle" class="small">Linux Mint XFCE · 2 vCPU · 3 GB RAM</text>
+<text x="595" y="1003" text-anchor="middle" class="small">20 GB disco · NIC conectada solo a vmbr1</text>
+<path d="M600 487 V505 H835 V745 H595 V890" class="line-green line-dash" marker-end="url(#arrG)"/>
+<!-- allowed paths -->
+<path d="M210 480 V755 H390 V935" class="line-green" marker-end="url(#arrG)"/>
+<text x="220" y="770" class="tiny" style="fill:#a8ef68">Administración permitida desde 192.168.0.14</text>
+<path d="M985 730 V865 H800 V935" class="line-violet" marker-end="url(#arrV)"/>
+<text x="865" y="852" class="tiny" style="fill:#b69cff">VPN → red privada</text>
+<!-- isolation notes -->
+<rect x="110" y="1065" width="300" height="65" rx="10" fill="#2b171b" stroke="#ff8b8b"/>
+<text x="260" y="1091" text-anchor="middle" class="label" style="fill:#ffaaaa">LAN ordinaria → GRUMETE</text><text x="260" y="1114" text-anchor="middle" class="small">Bloqueado por defecto</text>
+<rect x="435" y="1065" width="300" height="65" rx="10" fill="#2b171b" stroke="#ff8b8b"/>
+<text x="585" y="1091" text-anchor="middle" class="label" style="fill:#ffaaaa">GRUMETE → redes privadas</text><text x="585" y="1114" text-anchor="middle" class="small">Bloqueado · rangos RFC1918</text>
+<rect x="760" y="1065" width="330" height="65" rx="10" fill="#142a21" stroke="#a8ef68"/>
+<text x="925" y="1091" text-anchor="middle" class="label" style="fill:#a8ef68">GRUMETE → INTERNET</text><text x="925" y="1114" text-anchor="middle" class="small">Permitido mediante NAT en Proxmox</text>
+</svg>
+</div>
+<div class="legend">
+ <span><i style="background:#39c6f4"></i>Infraestructura LAN</span>
+ <span><i style="background:#a8ef68"></i>Acceso administrativo / segmento privado</span>
+ <span><i style="background:#b69cff"></i>Acceso por WireGuard</span>
+ <span><i style="background:#ff8b8b"></i>Tráfico bloqueado</span>
+</div>
+</section>
+<section class="section">
+<h2>POLÍTICA DE SEGMENTACIÓN · GRUMETE</h2>
+<div class="policy">
+ <div class="rule allow"><div class="symbol">✓</div><div><b>Administración desde la workstation</b><span>192.168.0.14 puede iniciar conexiones hacia 10.20.0.0/24. Se documentó y probó conectividad ICMP con GRUMETE.</span></div></div>
+ <div class="rule allow"><div class="symbol">✓</div><div><b>Acceso desde WireGuard</b><span>Los clientes de 10.50.0.0/24 disponen de ruta y reglas para acceder a la red privada, sujeto a completar la prueba desde un cliente.</span></div></div>
+ <div class="rule allow"><div class="symbol">✓</div><div><b>Salida a Internet</b><span>GRUMETE puede iniciar conexiones hacia Internet mediante forwarding y NAT (MASQUERADE) en Proxmox.</span></div></div>
+ <div class="rule deny"><div class="symbol">⊘</div><div><b>Aislamiento de redes privadas</b><span>GRUMETE no debe iniciar conexiones hacia LAN ni otros rangos RFC1918; tampoco se publica directamente en Internet.</span></div></div>
+ <div class="rule deny"><div class="symbol">⊘</div><div><b>Acceso desde la LAN ordinaria</b><span>Las nuevas conexiones desde otros equipos de la LAN hacia 10.20.0.0/24 se bloquean por defecto.</span></div></div>
+ <div class="rule deny"><div class="symbol">⊘</div><div><b>Acceso al host Proxmox</b><span>El acceso desde vmbr1 al propio host está bloqueado, con excepción del tráfico DHCP necesario.</span></div></div>
+</div>
+<div class="note"><b>Nota de precisión:</b> 10.20.0.119 es la dirección DHCP observada de GRUMETE, no una reserva fija confirmada. La documentación no acredita todavía todas las pruebas de persistencia, acceso RDP/SSH ni conectividad VPN; el diagrama representa la arquitectura y las reglas registradas, no certifica esas comprobaciones pendientes.</div>
+</section>
+<section class="section">
+<h2>REFERENCIAS DE CONFIGURACIÓN</h2>
+<div class="cards">
+ <article class="card"><h3>Proxmox · vmbr0 / vmbr1</h3><p>El host laboratorio conecta la LAN principal y mantiene un bridge privado sin puerto físico para GRUMETE.</p><span class="tag">192.168.0.10 · 10.20.0.1</span></article>
+ <article class="card"><h3>WireGuard · CT106</h3><p>Servidor VPN en la LAN, con red de clientes independiente y ruta hacia el segmento privado.</p><span class="tag">192.168.0.254 · 10.50.0.0/24</span></article>
+ <article class="card"><h3>GRUMETE · VM114</h3><p>Linux Mint XFCE conectado únicamente a vmbr1; sin exposición directa a Internet ni acceso libre a la LAN.</p><span class="tag">10.20.0.119 · DHCP</span></article>
+</div>
+</section>
+<footer><span>Laboratorio personal · Proxmox / Linux / WireGuard / iptables</span><a href="../">Volver al portfolio ↗</a></footer>
+</main></body></html>
