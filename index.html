@@ -1170,7 +1170,7 @@
         try {
           var parsedUrl = new URL(url);
           if (parsedUrl.hostname === 'github.com' &&
-              parsedUrl.pathname.replace(/\\/$/, '') === '/ruben-ads') {
+              parsedUrl.pathname.replace(/\/$/, '') === '/ruben-ads') {
             eventName = 'github_click';
           }
         } catch (e) {}
