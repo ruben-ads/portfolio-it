@@ -1155,6 +1155,35 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-7VNQQ3XQE8');
+
+    // Eventos personalizados: clics en CV y perfil de GitHub.
+    document.addEventListener('click', function(event) {
+      var link = event.target.closest('a[href]');
+      if (!link || typeof gtag !== 'function') return;
+
+      var url = link.href;
+      var eventName = null;
+
+      if (url.indexOf('ruben-ads.github.io/CV-IT/CV_IT_2026_v4.pdf') !== -1) {
+        eventName = 'cv_download';
+      } else {
+        try {
+          var parsedUrl = new URL(url);
+          if (parsedUrl.hostname === 'github.com' &&
+              parsedUrl.pathname.replace(/\\/$/, '') === '/ruben-ads') {
+            eventName = 'github_click';
+          }
+        } catch (e) {}
+      }
+
+      if (eventName) {
+        gtag('event', eventName, {
+          link_url: url,
+          link_text: link.textContent.trim(),
+          transport_type: 'beacon'
+        });
+      }
+    });
   </script>
 </head>
 <body>
